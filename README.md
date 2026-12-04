@@ -79,13 +79,19 @@ anything personal.
 
 ## Deploying to Vercel
 
-1. Production Convex deployment: `npx convex deploy` (same project), then on it:
-   `npx convex env set BETTER_AUTH_SECRET … --prod`, `SITE_URL https://www.cuzina.ma --prod`,
-   then `npx convex run seed:run --prod` (demo) or import the real catalogue.
-2. Vercel project → env vars from `.env.example` (`CONVEX_DEPLOY_KEY` for production).
-   `vercel.json` runs `npx convex deploy --cmd 'npm run build'`, so functions and the site ship together.
-3. Domain → set `NEXT_PUBLIC_SITE_URL` and Convex `SITE_URL` to it; submit `/sitemap.xml`
-   in Search Console and the Merchant feed in Merchant Center.
+Live: **https://cuzina.vercel.app** (Vercel project `cuzina`, Convex production deployment
+`keen-bear-215`, separate from the dev deployment used by `npx convex dev`).
+
+1. Backend changes: `npx convex deploy` (pushes functions/schema to production Convex).
+2. Frontend: `npx vercel deploy --prod` (or connect the GitHub repo in Vercel for deploy-on-push).
+   `vercel.json` runs a plain `npm run build`; to deploy Convex from Vercel's build instead,
+   add a `CONVEX_DEPLOY_KEY` and set the build command to `npx convex deploy --cmd 'npm run build'`.
+3. Vercel env (production): `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONVEX_URL`,
+   `NEXT_PUBLIC_CONVEX_SITE_URL`, `NEXT_PUBLIC_WHATSAPP_NUMBER`.
+   Convex prod env: `BETTER_AUTH_SECRET`, `SITE_URL` (`npx convex env set … --prod`).
+4. Custom domain: add it in Vercel, then update `NEXT_PUBLIC_SITE_URL` (Vercel) and `SITE_URL`
+   (Convex prod) and redeploy. Submit `/sitemap.xml` in Search Console and
+   `/feeds/google-merchant.xml` in Merchant Center (real products only).
 
 ## Replacing demo imagery
 
