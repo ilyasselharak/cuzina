@@ -10,16 +10,25 @@ import { PostFX, RoomLight, Shadowed, StudioEnvironment } from "./scene-kit";
 type Key = { pos: [number, number, number]; target: [number, number, number] };
 
 /** Camera path for the scroll story: establishing → counter → fridge → oven. */
-const KEYS: Key[] = [
+const DESKTOP_KEYS: Key[] = [
   { pos: KITCHEN_CAMERAS.desktop.position, target: KITCHEN_CAMERAS.desktop.target },
   { pos: [1.35, 1.38, 0.85], target: [1.05, 1.0, -1.25] },
   { pos: [-1.0, 1.32, 1.55], target: [-2.3, 1.05, -1.0] },
   { pos: [-0.6, 1.22, 0.95], target: [-1.4, 1.14, -1.1] },
 ];
 
+/** Portrait framing: wider lens, cameras pulled back so each appliance fits a phone screen. */
+const MOBILE_KEYS: Key[] = [
+  { pos: KITCHEN_CAMERAS.mobile.position, target: KITCHEN_CAMERAS.mobile.target },
+  { pos: [1.3, 1.42, 1.75], target: [1.1, 1.0, -1.25] },
+  { pos: [-1.55, 1.35, 2.05], target: [-2.3, 1.05, -1.0] },
+  { pos: [-1.0, 1.25, 1.6], target: [-1.4, 1.12, -1.1] },
+];
+
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-function CameraRig({ progress, drift }: { progress: RefObject<number>; drift: boolean }) {
+function CameraRig({ progress, drift, mobile }: { progress: RefObject<number>; drift: boolean; mobile: boolean }) {
+  const KEYS = mobile ? MOBILE_KEYS : DESKTOP_KEYS;
   const v = useRef({ pos: new THREE.Vector3(...KEYS[0].pos), target: new THREE.Vector3(...KEYS[0].target), tmpP: new THREE.Vector3(), tmpT: new THREE.Vector3() });
   useFrame(({ camera, clock }, dt) => {
     const { pos, target, tmpP, tmpT } = v.current;
@@ -68,34 +77,38 @@ export default function HeroScene({
   slots,
   active,
   onReady,
+  mobile = false,
 }: {
   progress: RefObject<number>;
   chapter: number;
   slots: Partial<Record<KitchenSlotKey, SceneProduct | null>>;
   active: boolean;
   onReady: () => void;
+  /** Lighter pipeline for phones: no post-processing, no shadow maps, lower pixel density. */
+  mobile?: boolean;
 }) {
+  const cam = mobile ? KITCHEN_CAMERAS.mobile : KITCHEN_CAMERAS.desktop;
   return (
     <Canvas
-      dpr={[1, 1.5]}
+      dpr={mobile ? [1, 1.25] : [1, 1.5]}
       frameloop={active ? "always" : "never"}
-      shadows
-      gl={{ antialias: false, powerPreference: "high-performance", toneMapping: THREE.NeutralToneMapping }}
-      camera={{ fov: KITCHEN_CAMERAS.desktop.fov, position: KITCHEN_CAMERAS.desktop.position, near: 0.05, far: 60 }}
+      shadows={!mobile}
+      gl={{ antialias: mobile, powerPreference: mobile ? "default" : "high-performance", toneMapping: THREE.NeutralToneMapping }}
+      camera={{ fov: cam.fov, position: cam.position, near: 0.05, far: 60 }}
       onCreated={({ camera }) => {
-        camera.lookAt(...KITCHEN_CAMERAS.desktop.target);
+        camera.lookAt(...cam.target);
         setTimeout(onReady, 350);
       }}
       aria-hidden
     >
-      <CameraRig progress={progress} drift />
-      <ShadowsOnce dep={chapter} />
+      <CameraRig progress={progress} drift mobile={mobile} />
+      {!mobile && <ShadowsOnce dep={chapter} />}
       <StudioEnvironment mood="warm" />
       <RoomLight target={[-0.8, 0.8, -1]} />
       <Shadowed>
         <KitchenSet slots={slots} open={{ fridge: chapter === 2 ? 1 : 0, oven: 0 }} />
       </Shadowed>
-      <PostFX halfRes />
+      {!mobile && <PostFX halfRes />}
     </Canvas>
   );
 }

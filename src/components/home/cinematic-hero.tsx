@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "motion/react";
 import { getImageProps } from "next/image";
 import dynamic from "next/dynamic";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
 import { useI18n } from "@/components/providers/i18n";
 import { ButtonLink } from "@/components/ui/button";
@@ -46,7 +46,13 @@ export function CinematicHero({ slots }: { slots: Partial<Record<KitchenSlotKey,
   const [chapter, setChapter] = useState(0);
   const [ready, setReady] = useState(false);
   const inView = useInView(section, "0px");
-  const enable3D = cap.ready && cap.webgl && !cap.reducedMotion && !cap.lowPower && !cap.mobile;
+  // The poster paints first (LCP); WebGL mounts once the page has settled.
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setSettled(true), cap.mobile ? 1500 : 600);
+    return () => clearTimeout(t);
+  }, [cap.mobile]);
+  const enable3D = settled && cap.ready && cap.webgl && !cap.reducedMotion && !cap.lowPower;
   const story = cap.ready && !cap.reducedMotion;
 
   useGSAP(
@@ -63,7 +69,13 @@ export function CinematicHero({ slots }: { slots: Partial<Record<KitchenSlotKey,
           setChapter((prev) => (prev === c ? prev : c));
         },
       });
-      gsap.to("[data-hero-poster]", { scale: 1.08, ease: "none", scrollTrigger: { trigger: section.current, start: "top top", end: "bottom bottom", scrub: true } });
+      // Poster motion (visible whenever WebGL is not running): a slow pan and push-in across
+      // the kitchen, so the story still moves on phones without 3D.
+      gsap.fromTo(
+        "[data-hero-poster]",
+        { scale: 1.04, xPercent: 0 },
+        { scale: 1.22, xPercent: -6, ease: "none", scrollTrigger: { trigger: section.current, start: "top top", end: "bottom bottom", scrub: true } },
+      );
       return () => st.kill();
     },
     { dependencies: [story], scope: section },
@@ -79,7 +91,7 @@ export function CinematicHero({ slots }: { slots: Partial<Record<KitchenSlotKey,
         </div>
         {enable3D && (
           <div className={cn("absolute inset-0 transition-opacity duration-[1400ms]", ready ? "opacity-100" : "opacity-0")}>
-            <HeroScene progress={progress} chapter={chapter} slots={slots} active={inView} onReady={() => setReady(true)} />
+            <HeroScene progress={progress} chapter={chapter} slots={slots} active={inView} onReady={() => setReady(true)} mobile={cap.mobile} />
           </div>
         )}
         {/* Legibility veils */}
