@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
+import { withoutDemo } from "@/lib/demo";
 import { localePath } from "@/lib/i18n/config";
 import { absoluteUrl } from "@/lib/site";
 import { getBootstrap, getPosts, getProducts } from "@/server/catalog";
 
-/** Dynamic XML sitemap: every public URL in both languages with reciprocal hreflang. */
+/** Dynamic XML sitemap: every public URL in both languages with reciprocal hreflang. Demo products and brands are left out (they are noindex). */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [boot, products, posts] = await Promise.all([getBootstrap(), getProducts(), getPosts()]);
   const entry = (path: string, lastModified?: number, priority = 0.6, images?: string[]): MetadataRoute.Sitemap => {
@@ -26,8 +27,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...entry("/guides", undefined, 0.6),
     ...entry("/livraison-garantie", undefined, 0.4),
     ...boot.categories.flatMap((c) => entry(`/categorie/${c.slug}`, undefined, 0.8, [c.image])),
-    ...boot.brands.flatMap((b) => entry(`/marques/${b.slug}`, undefined, 0.5)),
-    ...products.flatMap((p) => entry(`/produit/${p.slug}`, p.updatedAt, 0.9, p.images.slice(0, 2).map((i) => i.src))),
+    ...withoutDemo(boot.brands).flatMap((b) => entry(`/marques/${b.slug}`, undefined, 0.5)),
+    ...withoutDemo(products).flatMap((p) => entry(`/produit/${p.slug}`, p.updatedAt, 0.9, p.images.slice(0, 2).map((i) => i.src))),
     ...posts.flatMap((p) => entry(`/guides/${p.slug}`, p.publishedAt, 0.6, [p.cover])),
   ];
 }

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { CatalogResults, CatalogSkeleton, PageIntro } from "@/components/catalog/catalog-view";
+import { isDemo } from "@/lib/demo";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { buildMetadata } from "@/lib/seo";
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/marques/[s
   const locale = isLocale(lang) ? lang : "ar";
   const b = await getBrand(slug);
   if (!b) return { robots: { index: false } };
-  return buildMetadata({ locale, path: `/marques/${b.slug}`, title: locale === "ar" ? `منتجات ${b.name} في المغرب` : `${b.name} — électroménager au Maroc`, description: b.description[locale] });
+  return buildMetadata({ locale, path: `/marques/${b.slug}`, title: locale === "ar" ? `منتجات ${b.name} في المغرب` : `${b.name} — électroménager au Maroc`, description: b.description[locale], noindex: isDemo(b) });
 }
 
 export default function BrandPage(props: PageProps<"/[lang]/marques/[slug]">) {
