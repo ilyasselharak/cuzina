@@ -4,14 +4,18 @@ import { CatalogResults, CatalogSkeleton, PageIntro } from "@/components/catalog
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { genuineDiscount } from "@/lib/money";
-import { buildMetadata } from "@/lib/seo";
+import { PAGE_SIZE } from "@/lib/catalog-filter";
+import { canonicalPage } from "@/lib/seo-text";
 import { getBootstrap, getProducts } from "@/server/catalog";
 import { getLocale } from "@/server/locale";
+import { pageMetadata } from "@/server/metadata";
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/offres">): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps<"/[lang]/offres">): Promise<Metadata> {
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : "ar";
-  return buildMetadata({ locale, path: "/offres", title: locale === "ar" ? "عروض وتخفيضات الأجهزة المنزلية" : "Offres et promotions électroménager", description: locale === "ar" ? "تخفيضات حقيقية على أسعار حقيقية." : "Des remises réelles sur des prix réellement pratiqués." });
+  const [sp, products] = await Promise.all([searchParams, getProducts()]);
+  const offers = products.filter((p) => genuineDiscount(p.price, p.compareAtPrice));
+  return pageMetadata({ locale, path: "/offres", page: canonicalPage(sp, offers.length, PAGE_SIZE), title: locale === "ar" ? "عروض وتخفيضات الأجهزة المنزلية" : "Offres et promotions électroménager", description: locale === "ar" ? "تخفيضات حقيقية على أسعار حقيقية." : "Des remises réelles sur des prix réellement pratiqués." });
 }
 
 export default async function OffersPage({ searchParams }: PageProps<"/[lang]/offres">) {

@@ -13,16 +13,21 @@ type MetaInput = {
   /** Overrides the self-referencing canonical (admin "canonical URL"). */
   canonical?: string | null;
   type?: "website" | "article";
+  /** Title is already complete (no "· CUZINA" layout template). */
+  absoluteTitle?: boolean;
+  /** Paginated listing page; N ≥ 2 adds `?page=N` to canonical, hreflang and og:url. */
+  page?: number;
 };
 
 /** Self-referencing canonical + reciprocal ar-MA / fr-MA hreflang on every public page. */
-export function buildMetadata({ locale, path, title, description, image, noindex, canonical, type = "website" }: MetaInput): Metadata {
-  const ar = absoluteUrl(localePath("ar", path));
-  const fr = absoluteUrl(localePath("fr", path));
+export function buildMetadata({ locale, path, title, description, image, noindex, canonical, type = "website", absoluteTitle, page }: MetaInput): Metadata {
+  const qs = page && page >= 2 ? `?page=${page}` : "";
+  const ar = absoluteUrl(localePath("ar", path)) + qs;
+  const fr = absoluteUrl(localePath("fr", path)) + qs;
   const self = locale === "ar" ? ar : fr;
   const img = image ? absoluteUrl(image) : absoluteUrl("/opengraph-image");
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: {
       canonical: canonical || self,

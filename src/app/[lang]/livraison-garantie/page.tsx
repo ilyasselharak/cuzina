@@ -3,14 +3,14 @@ import { PageIntro } from "@/components/catalog/catalog-view";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { formatMAD } from "@/lib/money";
-import { buildMetadata } from "@/lib/seo";
+import { pageMetadata } from "@/server/metadata";
 import { getBootstrap } from "@/server/catalog";
 import { getLocale } from "@/server/locale";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/livraison-garantie">): Promise<Metadata> {
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : "ar";
-  return buildMetadata({
+  return pageMetadata({
     locale,
     path: "/livraison-garantie",
     title: locale === "ar" ? "التوصيل والضمان في المغرب" : "Livraison et garantie au Maroc",

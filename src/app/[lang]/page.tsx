@@ -19,7 +19,7 @@ import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { parseKitchenItems, type KitchenSlotKey, type SceneProduct } from "@/lib/kitchen";
 import { genuineDiscount } from "@/lib/money";
-import { buildMetadata } from "@/lib/seo";
+import { pageMetadata } from "@/server/metadata";
 import { organizationLd, websiteLd } from "@/lib/structured-data";
 import type { Product } from "@/lib/types";
 import { getLocale } from "@/server/locale";
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : "ar";
   const dict = getDictionary(locale);
-  return buildMetadata({ locale, path: "/", title: dict.meta.homeTitle, description: dict.meta.homeDescription });
+  return pageMetadata({ locale, path: "/", title: dict.meta.homeTitle, description: dict.meta.homeDescription });
 }
 
 const toScene = (p: Product): SceneProduct => ({ slug: p.slug, name: p.name, price: p.price, image: p.images[0]?.src ?? "", model3d: null, dimensions: p.dimensions ?? null });

@@ -3,7 +3,7 @@ import { InteractiveKitchen } from "@/components/home/interactive-kitchen";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { parseKitchenItems, type KitchenSlotKey, type SceneProduct } from "@/lib/kitchen";
-import { buildMetadata } from "@/lib/seo";
+import { pageMetadata } from "@/server/metadata";
 import { getBootstrap, getProduct } from "@/server/catalog";
 import { getLocale } from "@/server/locale";
 
@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/cuisine">)
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : "ar";
   const dict = getDictionary(locale);
-  return buildMetadata({ locale, path: "/cuisine", title: dict.home.kitchen, description: dict.home.kitchenText });
+  return pageMetadata({ locale, path: "/cuisine", title: dict.home.kitchen, description: dict.home.kitchenText });
 }
 
 export default async function KitchenPage() {

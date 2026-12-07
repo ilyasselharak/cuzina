@@ -8,11 +8,13 @@ import { RecentlyViewed } from "@/components/product/recently-viewed";
 import { JsonLd } from "@/components/seo/json-ld";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { buildMetadata, truncate } from "@/lib/seo";
+import { truncate } from "@/lib/seo";
+import { productDescription, productTitle, type ProductSeoInput } from "@/lib/seo-text";
 import { productLd } from "@/lib/structured-data";
 import type { Product, Spec } from "@/lib/types";
 import { getBootstrap, getProduct, getProducts } from "@/server/catalog";
 import { getLocale } from "@/server/locale";
+import { pageMetadata } from "@/server/metadata";
 
 export async function generateStaticParams() {
   const products = await getProducts();
@@ -25,9 +27,26 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/produit/[s
   const data = await getProduct(slug);
   if (!data) return { title: "404", robots: { index: false } };
   const p = data.product;
-  const title = p.seo?.title?.[locale] || `${p.name[locale]} — ${p.modelRef}`;
-  const description = truncate(p.seo?.description?.[locale] || `${p.short[locale]} ${locale === "ar" ? "توصيل في المغرب والدفع عند الاستلام." : "Livraison au Maroc, paiement à la livraison."}`, 160);
-  return buildMetadata({ locale, path: `/produit/${p.slug}`, title, description, image: p.images[0]?.src, canonical: p.seo?.canonical });
+  const { brands } = await getBootstrap();
+  const seo: ProductSeoInput = {
+    name: p.name,
+    short: p.short,
+    modelRef: p.modelRef,
+    brandName: brands.find((b) => b.slug === p.brand)?.name ?? "",
+    price: p.price,
+    warrantyMonths: p.warrantyMonths,
+  };
+  const ownTitle = p.seo?.title?.[locale]?.trim();
+  const ownDescription = p.seo?.description?.[locale]?.trim();
+  return pageMetadata({
+    locale,
+    path: `/produit/${p.slug}`,
+    title: ownTitle || productTitle(seo, locale),
+    absoluteTitle: !ownTitle,
+    description: ownDescription ? truncate(ownDescription, 160) : productDescription(seo, locale),
+    image: p.images[0]?.src,
+    canonical: p.seo?.canonical,
+  });
 }
 
 function groupSpecs(specs: Spec[], locale: Locale) {

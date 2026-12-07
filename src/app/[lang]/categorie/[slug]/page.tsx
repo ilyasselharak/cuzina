@@ -6,22 +6,27 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { CatalogResults, CatalogSkeleton, PageIntro } from "@/components/catalog/catalog-view";
 import { isLocale, localePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { buildMetadata, truncate } from "@/lib/seo";
+import { PAGE_SIZE } from "@/lib/catalog-filter";
+import { truncate } from "@/lib/seo";
+import { canonicalPage } from "@/lib/seo-text";
 import { getBootstrap, getCategory, getPosts, getProducts } from "@/server/catalog";
 import { getLocale } from "@/server/locale";
+import { pageMetadata } from "@/server/metadata";
 
 export async function generateStaticParams() {
   const { categories } = await getBootstrap();
   return categories.map((c) => ({ slug: c.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/categorie/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps<"/[lang]/categorie/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
   const locale = isLocale(lang) ? lang : "ar";
   const c = await getCategory(slug);
   if (!c) return { robots: { index: false } };
   const title = locale === "ar" ? `${c.name.ar} بأفضل الأسعار في المغرب` : `${c.name.fr} au meilleur prix au Maroc`;
-  return buildMetadata({ locale, path: `/categorie/${c.slug}`, title, description: truncate(c.description[locale], 160), image: c.image });
+  const [sp, all] = await Promise.all([searchParams, getProducts()]);
+  const page = canonicalPage(sp, all.filter((p) => p.category === c.slug).length, PAGE_SIZE);
+  return pageMetadata({ locale, path: `/categorie/${c.slug}`, page, title, description: truncate(c.description[locale], 160), image: c.image });
 }
 
 export default function CategoryPage(props: PageProps<"/[lang]/categorie/[slug]">) {

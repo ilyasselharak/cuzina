@@ -10,8 +10,18 @@ const securityHeaders = [
 
 const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
 
+/**
+ * Crawlers that get blocking metadata (title, canonical, hreflang in <head>) instead of metadata
+ * streamed into <body>. Next's default list (next/dist/shared/lib/router/utils/html-bots.js,
+ * 16.5.0) plus Googlebot: listing pages read `?page=N` for their canonical (CUZ-011), which makes
+ * their metadata request-time; Googlebot must still see it in <head> of the raw HTML.
+ */
+const htmlLimitedBots =
+  /Googlebot|[\w-]-Google|Google-[\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight/i;
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  htmlLimitedBots,
   partialPrefetching: true,
   poweredByHeader: false,
   devIndicators: false,
