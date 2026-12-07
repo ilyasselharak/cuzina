@@ -4,16 +4,20 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { CatalogResults, CatalogSkeleton, PageIntro } from "@/components/catalog/catalog-view";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { buildMetadata } from "@/lib/seo";
+import { PAGE_SIZE } from "@/lib/catalog-filter";
+import { canonicalPage } from "@/lib/seo-text";
 import { getBootstrap, getProducts } from "@/server/catalog";
 import { getLocale } from "@/server/locale";
+import { pageMetadata } from "@/server/metadata";
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/boutique">): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps<"/[lang]/boutique">): Promise<Metadata> {
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : "ar";
-  return buildMetadata({
+  const [sp, products] = await Promise.all([searchParams, getProducts()]);
+  return pageMetadata({
     locale,
     path: "/boutique",
+    page: canonicalPage(sp, products.length, PAGE_SIZE),
     title: locale === "ar" ? "كل الأجهزة المنزلية — ثلاجات، غسالات، أفران ومكيفات" : "Tout l'électroménager — réfrigérateurs, lave-linge, fours, climatiseurs",
     description: locale === "ar" ? "تصفح كل منتجات كوزينا مع التصفية حسب العلامة والسعر والسعة. توصيل في المغرب." : "Parcourez tout le catalogue CUZINA, filtrez par marque, prix et capacité. Livraison partout au Maroc.",
   });

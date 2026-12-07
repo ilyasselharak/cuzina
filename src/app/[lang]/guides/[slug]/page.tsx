@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { isLocale, localePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { absoluteUrl, SITE } from "@/lib/site";
-import { buildMetadata } from "@/lib/seo";
+import { pageMetadata } from "@/server/metadata";
 import { getBootstrap, getPosts, getProducts } from "@/server/catalog";
 import { getLocale } from "@/server/locale";
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/guides/[sl
   const locale = isLocale(lang) ? lang : "ar";
   const p = (await getPosts()).find((x) => x.slug === slug);
   if (!p) return { robots: { index: false } };
-  return buildMetadata({ locale, path: `/guides/${p.slug}`, title: p.title[locale], description: p.excerpt[locale], image: p.cover, type: "article" });
+  return pageMetadata({ locale, path: `/guides/${p.slug}`, title: p.title[locale], description: p.excerpt[locale], image: p.cover, type: "article" });
 }
 
 export default function GuidePage(props: PageProps<"/[lang]/guides/[slug]">) {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { GuidesSection } from "@/components/home/sections";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { buildMetadata } from "@/lib/seo";
+import { pageMetadata } from "@/server/metadata";
 import { getPosts } from "@/server/catalog";
 import { getLocale } from "@/server/locale";
 import { PageIntro } from "@/components/catalog/catalog-view";
@@ -13,7 +13,7 @@ import { localePath } from "@/lib/i18n/config";
 export async function generateMetadata({ params }: PageProps<"/[lang]/guides">): Promise<Metadata> {
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : "ar";
-  return buildMetadata({
+  return pageMetadata({
     locale,
     path: "/guides",
     title: locale === "ar" ? "أدلة شراء الأجهزة المنزلية" : "Guides d'achat électroménager",

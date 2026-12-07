@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { isLocale, localePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { buildMetadata } from "@/lib/seo";
+import { pageMetadata } from "@/server/metadata";
 import { getBootstrap, getProducts } from "@/server/catalog";
 import { getLocale } from "@/server/locale";
 import { PageIntro } from "@/components/catalog/catalog-view";
@@ -10,7 +10,7 @@ import { PageIntro } from "@/components/catalog/catalog-view";
 export async function generateMetadata({ params }: PageProps<"/[lang]/marques">): Promise<Metadata> {
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : "ar";
-  return buildMetadata({ locale, path: "/marques", title: locale === "ar" ? "العلامات" : "Nos marques", description: locale === "ar" ? "تسوّق الأجهزة المنزلية حسب العلامة." : "Achetez votre électroménager par marque." });
+  return pageMetadata({ locale, path: "/marques", title: locale === "ar" ? "العلامات" : "Nos marques", description: locale === "ar" ? "تسوّق الأجهزة المنزلية حسب العلامة." : "Achetez votre électroménager par marque." });
 }
 
 export default async function BrandsPage() {
