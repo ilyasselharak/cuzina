@@ -6,6 +6,7 @@ import { ProductGallery } from "@/components/product/gallery";
 import { PurchasePanel } from "@/components/product/purchase-panel";
 import { RecentlyViewed } from "@/components/product/recently-viewed";
 import { JsonLd } from "@/components/seo/json-ld";
+import { isDemo } from "@/lib/demo";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { buildMetadata, truncate } from "@/lib/seo";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/produit/[s
   const p = data.product;
   const title = p.seo?.title?.[locale] || `${p.name[locale]} — ${p.modelRef}`;
   const description = truncate(p.seo?.description?.[locale] || `${p.short[locale]} ${locale === "ar" ? "توصيل في المغرب والدفع عند الاستلام." : "Livraison au Maroc, paiement à la livraison."}`, 160);
-  return buildMetadata({ locale, path: `/produit/${p.slug}`, title, description, image: p.images[0]?.src, canonical: p.seo?.canonical });
+  return buildMetadata({ locale, path: `/produit/${p.slug}`, title, description, image: p.images[0]?.src, canonical: p.seo?.canonical, noindex: isDemo(p) });
 }
 
 function groupSpecs(specs: Spec[], locale: Locale) {
@@ -69,7 +70,8 @@ async function ProductContent({ params }: Pick<PageProps<"/[lang]/produit/[slug]
 
   return (
     <>
-      <JsonLd data={productLd(p, brand, locale, reviews, { minFee })} />
+      {/* Fictional demo products get no Product/Offer structured data (they are also noindex). */}
+      {!isDemo(p) && <JsonLd data={productLd(p, brand, locale, reviews, { minFee })} />}
       <div className="container-x pb-16 pt-[calc(var(--header-h)+1.75rem)]">
         <Breadcrumbs locale={locale} items={crumbs} label={dict.nav.home} />
         <div className="mt-7 grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16 xl:gap-24">

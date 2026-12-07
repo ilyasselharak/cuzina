@@ -1,3 +1,4 @@
+import { withoutDemo } from "@/lib/demo";
 import { absoluteUrl } from "@/lib/site";
 import { getBootstrap, getProduct, getProducts } from "@/server/catalog";
 
@@ -12,7 +13,7 @@ export async function GET() {
   const brand = new Map(boot.brands.map((b) => [b.slug, b.name]));
   const cats = new Map(boot.categories.map((c) => [c.slug, c.name.fr]));
   const fee = Math.min(...boot.deliveryZones.map((z) => z.fee));
-  const real = products.filter((p) => !p.demo);
+  const real = withoutDemo(products);
   const items = await Promise.all(
     real.map(async (card) => {
       const p = (await getProduct(card.slug))?.product ?? card;
