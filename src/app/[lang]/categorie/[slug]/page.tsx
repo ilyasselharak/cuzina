@@ -22,7 +22,7 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[la
   const { lang, slug } = await params;
   const locale = isLocale(lang) ? lang : "ar";
   const c = await getCategory(slug);
-  if (!c) return { robots: { index: false } };
+  if (!c) notFound();
   const title = locale === "ar" ? `${c.name.ar} بأفضل الأسعار في المغرب` : `${c.name.fr} au meilleur prix au Maroc`;
   const [sp, all] = await Promise.all([searchParams, getProducts()]);
   const page = canonicalPage(sp, all.filter((p) => p.category === c.slug).length, PAGE_SIZE);
