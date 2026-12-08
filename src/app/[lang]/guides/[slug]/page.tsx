@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/guides/[sl
   const { lang, slug } = await params;
   const locale = isLocale(lang) ? lang : "ar";
   const p = (await getPosts()).find((x) => x.slug === slug);
-  if (!p) return { robots: { index: false } };
+  if (!p) notFound();
   return pageMetadata({ locale, path: `/guides/${p.slug}`, title: p.title[locale], description: p.excerpt[locale], image: p.cover, type: "article" });
 }
 

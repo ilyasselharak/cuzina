@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getSessionCookie } from "better-auth/cookies";
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "../convex/_generated/api";
+import { detailRoute, isUnknownSlug, type KnownSlugs } from "@/lib/known-slugs";
 
 /**
  * Locale routing: Arabic is served at the root (rewritten internally to /ar), French lives
@@ -24,6 +25,57 @@ async function redirects(): Promise<Map<string, Rule>> {
     cache = { at: Date.now(), rules: cache?.rules ?? new Map() };
   }
   return cache.rules;
+}
+
+/**
+ * Active category / brand / product slugs and published guide slugs (CUZ-026), from the same
+ * Convex queries the pages read. Refreshed every minute in the background; a slug that is not in
+ * the list triggers one blocking refresh (at most every 10 s) before answering 404, so an item
+ * published a moment ago is never refused. Fails open: without data the page decides as before.
+ */
+const SLUG_TTL = 60_000;
+const SLUG_MISS_REFRESH = 10_000;
+let slugs: { at: number; known: KnownSlugs } | null = null;
+let slugsLoading: Promise<void> | null = null;
+
+function loadSlugs(): Promise<void> {
+  slugsLoading ??= (async () => {
+    try {
+      const url = process.env.NEXT_PUBLIC_CONVEX_URL;
+      if (!url) return;
+      const client = new ConvexHttpClient(url);
+      const [boot, posts, products] = await Promise.all([
+        client.query(api.catalog.bootstrap, {}),
+        client.query(api.catalog.posts, {}),
+        client.query(api.catalog.searchIndex, {}),
+      ]);
+      slugs = {
+        at: Date.now(),
+        known: {
+          categorie: new Set(boot.categories.map((c) => c.slug)),
+          marques: new Set(boot.brands.map((b) => b.slug)),
+          guides: new Set(posts.map((p) => p.slug)),
+          produit: new Set(products.map((p) => p.slug)),
+        },
+      };
+    } catch {
+      // Fail open: keep the last good list (or none); the page still renders its not-found UI.
+    } finally {
+      slugsLoading = null;
+    }
+  })();
+  return slugsLoading;
+}
+
+async function isUnknownDetail(route: NonNullable<ReturnType<typeof detailRoute>>): Promise<boolean> {
+  if (!slugs) await loadSlugs();
+  else if (Date.now() - slugs.at > SLUG_TTL) void loadSlugs();
+  if (!isUnknownSlug(slugs?.known ?? null, route)) return false;
+  if (slugs && Date.now() - slugs.at > SLUG_MISS_REFRESH) {
+    await loadSlugs();
+    return isUnknownSlug(slugs?.known ?? null, route);
+  }
+  return true;
 }
 
 const PRIVATE = /^\/(compte)(\/|$)/;
@@ -62,6 +114,14 @@ export async function proxy(req: NextRequest) {
     url.pathname = `${isFr ? "/fr" : ""}/connexion`;
     url.search = `?next=${encodeURIComponent(pathname)}`;
     return NextResponse.redirect(url);
+  }
+
+  // Unknown category / brand / guide / product slug: real 404 before any HTML is streamed (CUZ-026).
+  const detail = req.method === "GET" || req.method === "HEAD" ? detailRoute(path) : null;
+  if (detail && (await isUnknownDetail(detail))) {
+    const url = req.nextUrl.clone();
+    url.pathname = `/${isFr ? "fr" : "ar"}/introuvable`;
+    return NextResponse.rewrite(url, { status: 404 });
   }
 
   let res: NextResponse;

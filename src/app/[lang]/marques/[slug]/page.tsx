@@ -21,7 +21,7 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[la
   const { lang, slug } = await params;
   const locale = isLocale(lang) ? lang : "ar";
   const b = await getBrand(slug);
-  if (!b) return { robots: { index: false } };
+  if (!b) notFound();
   const [sp, all] = await Promise.all([searchParams, getProducts()]);
   const page = canonicalPage(sp, all.filter((p) => p.brand === b.slug).length, PAGE_SIZE);
   return pageMetadata({ locale, path: `/marques/${b.slug}`, page, title: locale === "ar" ? `منتجات ${b.name} في المغرب` : `${b.name} — électroménager au Maroc`, description: b.description[locale], noindex: isDemo(b) });
