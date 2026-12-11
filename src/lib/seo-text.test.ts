@@ -9,6 +9,7 @@ import {
   DESC_MAX,
   DESC_MIN,
   findSeoOverride,
+  fitTitle,
   nameHasModel,
   normalizeSeoPath,
   pagedTitle,
@@ -158,5 +159,22 @@ describe("pagination canonical", () => {
     expect(pagedTitle("Boutique", 1, "fr")).toBe("Boutique");
     expect(pagedTitle("Boutique", 2, "fr")).toBe("Boutique – page 2");
     expect(pagedTitle("المتجر", 3, "ar")).toBe("المتجر – الصفحة 3");
+  });
+});
+
+describe("fitTitle (CUZ-028)", () => {
+  test("keeps the store suffix when the rendered title fits in 60", () => {
+    expect(fitTitle("Fours au meilleur prix au Maroc")).toEqual({ title: "Fours au meilleur prix au Maroc", absoluteTitle: false });
+  });
+  test("drops the store suffix when it would push the title over 60", () => {
+    const t = "Chauffage et climatisation au meilleur prix au Maroc"; // 52 + " · CUZINA" = 61
+    expect(fitTitle(t)).toEqual({ title: t, absoluteTitle: true });
+  });
+  test("leaves titles that are too long on their own unchanged (no cut)", () => {
+    const t = "Tout l'électroménager — réfrigérateurs, lave-linge, fours, climatiseurs";
+    expect(fitTitle(t)).toEqual({ title: t, absoluteTitle: false });
+  });
+  test("an absolute title stays absolute", () => {
+    expect(fitTitle("T", true)).toEqual({ title: "T", absoluteTitle: true });
   });
 });
