@@ -3,6 +3,7 @@ import { getSessionCookie } from "better-auth/cookies";
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "../convex/_generated/api";
 import { detailRoute, isUnknownSlug, type KnownSlugs } from "@/lib/known-slugs";
+import { notFoundHtml, type CategoryLink } from "@/lib/not-found-html";
 
 /**
  * Locale routing: Arabic is served at the root (rewritten internally to /ar), French lives
@@ -35,7 +36,7 @@ async function redirects(): Promise<Map<string, Rule>> {
  */
 const SLUG_TTL = 60_000;
 const SLUG_MISS_REFRESH = 10_000;
-let slugs: { at: number; known: KnownSlugs } | null = null;
+let slugs: { at: number; known: KnownSlugs; categories: CategoryLink[] } | null = null;
 let slugsLoading: Promise<void> | null = null;
 
 function loadSlugs(): Promise<void> {
@@ -57,6 +58,7 @@ function loadSlugs(): Promise<void> {
           guides: new Set(posts.map((p) => p.slug)),
           produit: new Set(products.map((p) => p.slug)),
         },
+        categories: boot.categories.map((c) => ({ slug: c.slug, name: c.name })),
       };
     } catch {
       // Fail open: keep the last good list (or none); the page still renders its not-found UI.
@@ -117,11 +119,15 @@ export async function proxy(req: NextRequest) {
   }
 
   // Unknown category / brand / guide / product slug: real 404 before any HTML is streamed (CUZ-026).
+  // CUZ-027: answered here as a complete HTML document (title, lang/dir, h1, links, one noindex),
+  // because a rewrite to a page that calls notFound() serves Next's empty error shell. See
+  // src/lib/not-found-html.ts. /introuvable (the former rewrite target) gets the same 404.
   const detail = req.method === "GET" || req.method === "HEAD" ? detailRoute(path) : null;
-  if (detail && (await isUnknownDetail(detail))) {
-    const url = req.nextUrl.clone();
-    url.pathname = `/${isFr ? "fr" : "ar"}/introuvable`;
-    return NextResponse.rewrite(url, { status: 404 });
+  if (path === "/introuvable" || (detail && (await isUnknownDetail(detail)))) {
+    return new NextResponse(notFoundHtml(isFr ? "fr" : "ar", slugs?.categories), {
+      status: 404,
+      headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate" },
+    });
   }
 
   let res: NextResponse;

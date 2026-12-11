@@ -197,3 +197,16 @@ export function pagedTitle(title: string, page: number, locale: Locale): string 
   if (page < 2) return title;
   return `${title} – ${locale === "ar" ? "الصفحة" : "page"} ${page}`;
 }
+
+// Rendered title length (CUZ-028) --------------------------------------------------------------
+
+/**
+ * Same rule as `productTitle`, for titles that go through the layout template "%s · CUZINA":
+ * keep the store name when the rendered title fits in 60 characters, otherwise render the title
+ * alone (absolute). A title that is too long even without the store name is left as it is
+ * (never cut here: its wording is fixed in its own task or in Admin → SEO).
+ */
+export function fitTitle(title: string, absoluteTitle?: boolean): { title: string; absoluteTitle: boolean } {
+  if (absoluteTitle) return { title, absoluteTitle: true };
+  return { title, absoluteTitle: `${title}${STORE_SUFFIX}`.length > TITLE_MAX && title.length <= TITLE_MAX };
+}
