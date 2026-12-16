@@ -35,7 +35,7 @@ function LanguageSwitch({ className }: { className?: string }) {
   );
 }
 
-export function Header({ categories, brands }: { categories: NavCategory[]; brands: Pick<Brand, "slug" | "name">[] }) {
+export function Header({ categories, brands, hasOffers, hasDemo }: { categories: NavCategory[]; brands: Pick<Brand, "slug" | "name">[]; hasOffers: boolean; hasDemo: boolean }) {
   const { dict, href, t, locale } = useI18n();
   const pathname = usePathname();
   const isHome = pathname === "/" || pathname === "/fr";
@@ -120,8 +120,11 @@ export function Header({ categories, brands }: { categories: NavCategory[]; bran
             <Link href={href("/cuisine")} className="link-underline text-[0.85rem] font-semibold">
               {dict.nav.kitchen}
             </Link>
-            <Link href={href("/offres")} className="link-underline text-[0.85rem] font-semibold">
+            {hasOffers && <Link href={href("/offres")} className="link-underline text-[0.85rem] font-semibold">
               {dict.nav.offers}
+            </Link>}
+            <Link href={href("/marques")} className="link-underline text-[0.85rem] font-semibold">
+              {dict.nav.brands}
             </Link>
             <Link href={href("/guides")} className="link-underline text-[0.85rem] font-semibold">
               {dict.nav.guides}
@@ -164,26 +167,28 @@ export function Header({ categories, brands }: { categories: NavCategory[]; bran
               onMouseEnter={openMega}
               className="absolute inset-x-0 top-full border-t border-line bg-ivory text-forest shadow-[var(--shadow-soft)]"
             >
-              <div className="container-x grid grid-cols-[1fr_280px] gap-12 py-10">
-                <ul className="grid grid-cols-5 gap-x-6 gap-y-8">
+              <div className="container-x grid max-h-[calc(100dvh-var(--header-h))] grid-cols-[1fr_240px] gap-12 overflow-y-auto py-10">
+                <ul className="grid grid-cols-3 content-start gap-x-6 gap-y-4 xl:grid-cols-4">
                   {categories.map((c) => (
                     <li key={c.slug}>
-                      <Link href={href(`/categorie/${c.slug}`)} className="group/m block">
-                        <span className="relative block aspect-[4/5] overflow-hidden bg-forest">
-                          <Image src={c.image} alt="" fill sizes="200px" className="object-cover transition duration-700 group-hover/m:scale-105" />
+                      <Link href={href(`/categorie/${c.slug}`)} className="group/m flex items-center gap-3.5">
+                        <span className="relative block h-[70px] w-14 shrink-0 overflow-hidden bg-forest">
+                          <Image src={c.image} alt="" fill sizes="56px" className="object-cover transition duration-700 group-hover/m:scale-105" />
                         </span>
-                        <span className="mt-3 block text-[0.86rem] font-semibold">{t(c.name)}</span>
-                        <span className="mt-0.5 block text-[0.74rem] leading-snug text-ink-500">{t(c.tagline)}</span>
+                        <span>
+                          <span className="block text-[0.86rem] font-semibold leading-tight">{t(c.name)}</span>
+                          <span className="mt-1 line-clamp-2 text-[0.74rem] leading-snug text-ink-500">{t(c.tagline)}</span>
+                        </span>
                       </Link>
                     </li>
                   ))}
                 </ul>
                 <div className="border-s border-line ps-10">
                   <p className="eyebrow">{dict.nav.brands}</p>
-                  <ul className="mt-5 space-y-3">
+                  <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2.5">
                     {brands.map((b) => (
                       <li key={b.slug}>
-                        <Link href={href(`/marques/${b.slug}`)} className="link-underline text-[0.95rem] font-medium">
+                        <Link href={href(`/marques/${b.slug}`)} className="link-underline text-[0.88rem] font-medium">
                           {b.name}
                         </Link>
                       </li>
@@ -216,7 +221,7 @@ export function Header({ categories, brands }: { categories: NavCategory[]; bran
           <ul className="mt-6 space-y-4 text-[0.95rem] font-semibold text-forest">
             <li><Link href={href("/boutique")}>{dict.nav.allProducts}</Link></li>
             <li><Link href={href("/cuisine")}>{dict.nav.kitchen}</Link></li>
-            <li><Link href={href("/offres")}>{dict.nav.offers}</Link></li>
+            {hasOffers && <li><Link href={href("/offres")}>{dict.nav.offers}</Link></li>}
             <li><Link href={href("/marques")}>{dict.nav.brands}</Link></li>
             <li><Link href={href("/guides")}>{dict.nav.guides}</Link></li>
             <li><Link href={href("/comparer")}>{dict.nav.compare}</Link></li>
@@ -227,7 +232,7 @@ export function Header({ categories, brands }: { categories: NavCategory[]; bran
               <LanguageSwitch />
             </Suspense>
           </div>
-          <p className="mt-6 text-xs text-ink-500" lang={locale}>{dict.footer.demo}</p>
+          {hasDemo && <p className="mt-6 text-xs text-ink-500" lang={locale}>{dict.footer.demo}</p>}
         </nav>
       </Drawer>
 

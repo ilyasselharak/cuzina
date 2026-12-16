@@ -18,8 +18,8 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[la
     locale,
     path: "/boutique",
     page: canonicalPage(sp, products.length, PAGE_SIZE),
-    title: locale === "ar" ? "كل الأجهزة المنزلية — ثلاجات، غسالات، أفران ومكيفات" : "Tout l'électroménager — réfrigérateurs, lave-linge, fours, climatiseurs",
-    description: locale === "ar" ? "تصفح كل منتجات كوزينا مع التصفية حسب العلامة والسعر والسعة. توصيل في المغرب." : "Parcourez tout le catalogue CUZINA, filtrez par marque, prix et capacité. Livraison partout au Maroc.",
+    title: locale === "ar" ? "كل الأجهزة المنزلية: الأثمنة في المغرب" : "Tout l'électroménager : prix au Maroc",
+    description: locale === "ar" ? `${products.length} جهازاً منزلياً مع التصفية حسب الماركة والثمن وفئة الطاقة: ثلاجات وغسالات ومكيفات وأفران. التوصيل في المغرب والدفع عند الاستلام.` : `${products.length} appareils à filtrer par marque, prix et classe énergétique : froid, lavage, cuisson, climatisation, TV. Livraison au Maroc, paiement à la réception.`,
   });
 }
 

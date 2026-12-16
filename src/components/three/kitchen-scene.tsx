@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import * as THREE from "three";
-import { KITCHEN_SLOTS, type KitchenSlotKey, type SceneProduct } from "@/lib/kitchen";
+import { KITCHEN_DECOR, KITCHEN_SLOTS, type KitchenSlotKey, type SceneProduct } from "@/lib/kitchen";
 import { getRoomMaterials } from "./materials";
 import { ProductModel } from "./product-model";
 import { BaseRun, Room } from "./scene-kit";
@@ -85,10 +85,10 @@ export function KitchenSet({ slots, open = {} }: { slots: Partial<Record<Kitchen
       {(Object.keys(KITCHEN_SLOTS) as KitchenSlotKey[]).map((key) => {
         const p = slots[key];
         const slot = KITCHEN_SLOTS[key];
-        if (!p?.model3d?.verified) return null;
+        const real = p?.model3d?.verified ? p : null;
         return (
           <group key={key} position={slot.pos}>
-            <ProductModel model={p.model3d} dims={p.dimensions ?? slot.fallback} open={open[key] ?? 0} />
+            <ProductModel model={real?.model3d ?? KITCHEN_DECOR[key]} dims={real?.dimensions ?? slot.fallback} open={open[key] ?? 0} />
           </group>
         );
       })}

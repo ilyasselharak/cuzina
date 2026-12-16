@@ -8,6 +8,7 @@ import { RecentlyViewed } from "@/components/product/recently-viewed";
 import { JsonLd } from "@/components/seo/json-ld";
 import { isDemo } from "@/lib/demo";
 import { isLocale, type Locale } from "@/lib/i18n/config";
+import { RichText } from "@/components/ui/rich-text";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { truncate } from "@/lib/seo";
 import { productDescription, productTitle, type ProductSeoInput } from "@/lib/seo-text";
@@ -81,7 +82,7 @@ async function ProductContent({ params }: Pick<PageProps<"/[lang]/produit/[slug]
   const brand = boot.brands.find((b) => b.slug === p.brand) ?? null;
   const category = boot.categories.find((c) => c.slug === p.category);
   const related: Product[] = [...all.filter((x) => x.category === p.category && x.slug !== p.slug), ...all.filter((x) => x.brand === p.brand && x.category !== p.category)].slice(0, 4);
-  const minFee = Math.min(...boot.deliveryZones.map((z) => z.fee));
+  const fee = Math.max(0, ...boot.deliveryZones.map((z) => z.fee));
   const crumbs = [
     { name: dict.nav.home, path: "/" },
     ...(category ? [{ name: category.name[locale], path: `/categorie/${category.slug}` }] : []),
@@ -91,7 +92,7 @@ async function ProductContent({ params }: Pick<PageProps<"/[lang]/produit/[slug]
   return (
     <>
       {/* Fictional demo products get no Product/Offer structured data (they are also noindex). */}
-      {!isDemo(p) && <JsonLd data={productLd(p, brand, locale, reviews, { minFee })} />}
+      {!isDemo(p) && <JsonLd data={productLd(p, brand, locale, reviews, { fee }, category?.name[locale])} />}
       <div className="container-x pb-16 pt-[calc(var(--header-h)+1.75rem)]">
         <Breadcrumbs locale={locale} items={crumbs} label={dict.nav.home} />
         <div className="mt-7 grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16 xl:gap-24">
@@ -122,9 +123,7 @@ async function ProductContent({ params }: Pick<PageProps<"/[lang]/produit/[slug]
         <section aria-labelledby="desc-title">
           <h2 id="desc-title" className="text-title font-medium text-forest">{dict.product.description}</h2>
           <div className="prose-cuzina mt-6 max-w-xl">
-            {p.description[locale].split(/\n{2,}/).map((para, i) => (
-              <p key={i}>{para}</p>
-            ))}
+            <RichText text={p.description[locale]} as="h3" />
           </div>
         </section>
         <section aria-labelledby="specs-title">

@@ -10,8 +10,7 @@ import { getLocale } from "@/server/locale";
 export async function generateMetadata({ params }: PageProps<"/[lang]/cuisine">): Promise<Metadata> {
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : "ar";
-  const dict = getDictionary(locale);
-  return pageMetadata({ locale, path: "/cuisine", title: dict.home.kitchen, description: dict.home.kitchenText });
+  return pageMetadata({ locale, path: "/cuisine", title: locale === "ar" ? "مطبخ تفاعلي: اكتشف الأجهزة وأثمنتها" : "Cuisine interactive : appareils et prix", description: locale === "ar" ? "تجول في مطبخ تفاعلي واضغط على النقاط لرؤية الثلاجة والفرن وغسالة الأواني والعجانة وأثمنتها في المغرب." : "Parcourez une cuisine interactive et touchez un point pour voir le réfrigérateur, le four, le lave-vaisselle ou le pétrin, avec son prix au Maroc." });
 }
 
 export default async function KitchenPage() {

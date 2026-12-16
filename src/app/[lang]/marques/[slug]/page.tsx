@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { CatalogResults, CatalogSkeleton, PageIntro } from "@/components/catalog/catalog-view";
+import { BRAND_INDEX_MIN, brandDescription } from "@/lib/brand-text";
 import { isDemo } from "@/lib/demo";
+import { truncate } from "@/lib/seo";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { PAGE_SIZE } from "@/lib/catalog-filter";
@@ -22,9 +24,9 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[la
   const locale = isLocale(lang) ? lang : "ar";
   const b = await getBrand(slug);
   if (!b) notFound();
-  const [sp, all] = await Promise.all([searchParams, getProducts()]);
+  const [sp, all, { categories }] = await Promise.all([searchParams, getProducts(), getBootstrap()]);
   const page = canonicalPage(sp, all.filter((p) => p.brand === b.slug).length, PAGE_SIZE);
-  return pageMetadata({ locale, path: `/marques/${b.slug}`, page, title: locale === "ar" ? `منتجات ${b.name} في المغرب` : `${b.name} — électroménager au Maroc`, description: b.description[locale], noindex: isDemo(b) });
+  return pageMetadata({ locale, path: `/marques/${b.slug}`, page, title: locale === "ar" ? `${b.name} في المغرب: الأثمنة والأجهزة` : `${b.name} au Maroc : prix et appareils`, description: truncate(brandDescription(b, all, categories, locale), 160), noindex: isDemo(b) || all.filter((p) => p.brand === b.slug).length < BRAND_INDEX_MIN });
 }
 
 export default function BrandPage(props: PageProps<"/[lang]/marques/[slug]">) {
@@ -48,7 +50,7 @@ async function BrandContent({ params, searchParams }: PageProps<"/[lang]/marques
     <>
       <Breadcrumbs locale={locale} label={dict.nav.home} items={[{ name: dict.nav.home, path: "/" }, { name: dict.nav.brands, path: "/marques" }, { name: b.name, path: `/marques/${b.slug}` }]} />
       <div className="mt-8">
-        <PageIntro eyebrow={b.origin[locale]} title={b.name} text={b.description[locale]} />
+        <PageIntro eyebrow={b.origin[locale] || dict.product.brand} title={b.name} text={brandDescription(b, all, boot.categories, locale)} />
       </div>
       <CatalogResults products={all.filter((p) => p.brand === b.slug)} searchParams={searchParams as Promise<Record<string, string>>} locale={locale} dict={dict} brands={boot.brands} whatsapp={boot.settings.whatsapp} attributeKeys={[]} basePath={`/marques/${b.slug}`} listName={`brand_${b.slug}`} />
     </>

@@ -11,4 +11,5 @@ export const SITE = {
   country: "MA",
 } as const;
 
-export const absoluteUrl = (path = "/") => `${SITE.url}${path.startsWith("/") ? path : `/${path}`}`;
+/** Absolute URL of a site path; already absolute URLs (uploaded photos) are returned unchanged. */
+export const absoluteUrl = (path = "/") => /^https?:\/\//.test(path) ? path : `${SITE.url}${path.startsWith("/") ? path : `/${path}`}`;

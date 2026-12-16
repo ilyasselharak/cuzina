@@ -22,10 +22,23 @@ export const KITCHEN_SLOTS: Record<KitchenSlotKey, { pos: [number, number, numbe
   mixer: { pos: [2.1, 0.92, -1.18], fallback: { widthMm: 380, heightMm: 360, depthMm: 220 } },
 };
 
+/**
+ * Decorative appliance drawn in a slot when the linked product has no verified 3D model (real
+ * catalogue). It matches the static kitchen picture and is an illustration, never the product itself.
+ */
+export const KITCHEN_DECOR: Record<KitchenSlotKey, Model3D> = {
+  fridge: { type: "procedural", preset: "fridge-french", finish: "forest", verified: false, animatedParts: ["doors"] },
+  oven: { type: "procedural", preset: "oven-builtin", finish: "black", verified: false, animatedParts: ["doors"] },
+  dishwasher: { type: "procedural", preset: "dishwasher", finish: "inox", verified: false, animatedParts: ["doors"] },
+  kettle: { type: "procedural", preset: "kettle", finish: "champagne", verified: false, animatedParts: [] },
+  airfryer: { type: "procedural", preset: "airfryer", finish: "black", verified: false, animatedParts: [] },
+  mixer: { type: "procedural", preset: "mixer", finish: "forest", verified: false, animatedParts: [] },
+};
+
 /** Point where a hotspot marker floats for a slot. */
 export function slotAnchor(key: KitchenSlotKey, product: SceneProduct | null): [number, number, number] {
   const s = KITCHEN_SLOTS[key];
-  const d = product?.dimensions ?? s.fallback;
+  const d = (product?.model3d?.verified && product.dimensions) || s.fallback;
   return [s.pos[0], s.pos[1] + (d.heightMm / 1000) * (key === "fridge" ? 0.62 : 0.75), s.pos[2] + d.depthMm / 2000 + 0.04];
 }
 

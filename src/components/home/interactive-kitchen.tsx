@@ -9,6 +9,7 @@ import { useState } from "react";
 import { useI18n } from "@/components/providers/i18n";
 import { use3DCapability } from "@/components/three/use-3d";
 import { slotAnchor, type KitchenSlotKey, type SceneProduct } from "@/lib/kitchen";
+import { mediaFit, mediaFrame } from "@/lib/media";
 import { formatMAD } from "@/lib/money";
 import { KITCHEN_CAMERAS, projectToImage } from "@/lib/project";
 import { cn } from "@/lib/utils";
@@ -67,7 +68,7 @@ export function InteractiveKitchen({ slots, tall = false }: { slots: Partial<Rec
             className="absolute inset-x-3 bottom-3 flex gap-4 bg-ivory p-3 shadow-[var(--shadow-lift)] sm:inset-x-auto sm:bottom-6 sm:end-6 sm:w-[380px]"
             aria-live="polite"
           >
-            <div className="relative h-28 w-24 shrink-0 bg-[#eee8dc]">{current.image && <Image src={current.image} alt="" fill sizes="96px" className="object-cover" />}</div>
+            <div className={cn("relative h-28 w-24 shrink-0", mediaFrame(current.image))}>{current.image && <Image src={current.image} alt="" fill sizes="96px" className={mediaFit(current.image)} />}</div>
             <div className="flex min-w-0 flex-1 flex-col py-1">
               <p className="text-[0.95rem] font-medium leading-snug text-forest">{t(current.name)}</p>
               <p className="mt-1 text-[0.95rem] font-semibold tabular-nums text-forest">{formatMAD(current.price, locale)}</p>

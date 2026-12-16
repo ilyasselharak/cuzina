@@ -2,9 +2,9 @@ import type { Locale } from "./config";
 
 const fr = {
   meta: {
-    homeTitle: "CUZINA — L'électroménager autrement au Maroc",
+    homeTitle: "Électroménager au Maroc : prix, choix et livraison – CUZINA",
     homeDescription:
-      "Réfrigérateurs, machines à laver, fours, climatiseurs et petit électroménager : découvrez CUZINA, le showroom en ligne de l'électroménager au Maroc. Livraison et paiement à la livraison.",
+      "Réfrigérateurs, lave-linge, climatiseurs, fours et petit électroménager : prix en dirhams, fiches claires, livraison au Maroc et paiement à la réception.",
   },
   nav: {
     shop: "Boutique",
@@ -27,16 +27,16 @@ const fr = {
     home: "Accueil",
   },
   hero: {
-    eyebrow: "Showroom en ligne · Maroc",
+    eyebrow: "Électroménager en ligne au Maroc",
     title: "Votre maison. Autrement.",
-    subtitle: "Découvrez une nouvelle expérience de l'électroménager au Maroc.",
+    subtitle: "Froid, lavage, cuisson, climat et petit électroménager : comparez les modèles, voyez le prix, payez à la réception.",
     primary: "Découvrir la collection",
     secondary: "Explorer nos produits",
     scroll: "Faire défiler",
     chapters: [
       { k: "01", t: "La lumière", d: "Des matières mates, de l'inox brossé et des lignes nettes." },
-      { k: "02", t: "Le froid", d: "640 litres pensés comme une pièce d'architecture." },
-      { k: "03", t: "La chaleur", d: "La cuisson, maîtrisée au degré près." },
+      { k: "02", t: "Le froid", d: "Du mini-bar au combiné familial, sans oublier le coffre congélateur." },
+      { k: "03", t: "La chaleur", d: "Fours, plaques, air fryers : de quoi cuisiner tous les jours." },
     ],
   },
   home: {
@@ -47,7 +47,7 @@ const fr = {
     bestSellers: "Meilleures ventes",
     bestSellersTitle: "Ce que le Maroc choisit",
     newArrivals: "Nouveautés",
-    newArrivalsTitle: "Arrivés cette saison",
+    newArrivalsTitle: "Derniers ajouts au catalogue",
     brands: "Marques",
     brandsTitle: "Acheter par marque",
     collections: "Collections",
@@ -59,7 +59,7 @@ const fr = {
     guidesTitle: "Choisir, sans se tromper.",
     kitchen: "Cuisine interactive",
     kitchenTitle: "Entrez dans la cuisine.",
-    kitchenText: "Sélectionnez un appareil pour découvrir le produit.",
+    kitchenText: "Touchez un point pour voir le produit et son prix. Le décor est une illustration : les appareils dessinés ne sont pas les modèles vendus.",
     services: "Services",
     newsletter: "Lettre CUZINA",
     newsletterTitle: "Nouveautés et offres, une fois par mois.",
@@ -76,9 +76,11 @@ const fr = {
   services: [
     { t: "Livraison partout au Maroc", d: "Sous 24 à 72 h dans les grandes villes, frais affichés avant validation." },
     { t: "Paiement à la livraison", d: "Payez en espèces à la réception, dans les villes desservies." },
-    { t: "Garantie constructeur", d: "Durée indiquée sur chaque fiche produit." },
+    { t: "Garantie affichée", d: "Quand un produit est garanti, la durée figure sur sa fiche." },
     { t: "Conseil sur WhatsApp", d: "Une question avant d'acheter ? Écrivez-nous." },
   ],
+  /** Replaces the WhatsApp service while no real number is saved in the settings. */
+  serviceMail: { t: "Une question ?", d: "Écrivez-nous par e-mail avant d'acheter." },
   product: {
     brand: "Marque",
     sku: "Réf.",
@@ -108,7 +110,7 @@ const fr = {
     previousPrice: "Prix précédent",
     demo: "Produit de démonstration",
     demoNote: "Produit et marque fictifs, présentés pour la démonstration de la boutique.",
-    gallery: { studio: "Studio", model: "3D", lifestyle: "Situation", dimensions: "Dimensions", video: "Vidéo", spin: "360°" },
+    gallery: { photos: "Photos", studio: "Studio", model: "3D", lifestyle: "Situation", dimensions: "Dimensions", video: "Vidéo", spin: "360°" },
     open: "Ouvrir",
     closeParts: "Fermer",
     rotateHint: "Faites glisser pour tourner · pincez pour zoomer",
@@ -121,6 +123,8 @@ const fr = {
   },
   catalog: {
     title: "Tous les produits",
+    advice: "Bien choisir",
+    seeAlso: "Voir aussi",
     results: "{n} produits",
     result1: "1 produit",
     filters: "Filtres",
@@ -197,8 +201,8 @@ const fr = {
       phone: "Numéro marocain invalide (06, 07 ou 05).",
       city: "Choisissez une ville.",
       address: "Indiquez une adresse de livraison.",
-      generic: "La commande n'a pas pu être enregistrée. Réessayez ou commandez sur WhatsApp.",
-      offline: "La boutique en ligne n'est pas connectée à la base de commandes. Commandez sur WhatsApp.",
+      generic: "La commande n'a pas pu être enregistrée. Réessayez dans quelques minutes.",
+      offline: "La boutique en ligne est momentanément indisponible. Réessayez dans quelques minutes.",
     },
     secure: "Vos données servent uniquement à livrer votre commande.",
   },
@@ -257,9 +261,9 @@ export type Dictionary = typeof fr;
 
 const ar: Dictionary = {
   meta: {
-    homeTitle: "كوزينا — تجربة جديدة لعالم الأجهزة المنزلية في المغرب",
+    homeTitle: "أجهزة منزلية في المغرب: الأثمنة والتوصيل – كوزينا CUZINA",
     homeDescription:
-      "ثلاجات وغسالات وأفران ومكيفات وأجهزة صغيرة: اكتشفوا كوزينا، المعرض الرقمي للأجهزة المنزلية في المغرب. توصيل ودفع عند الاستلام.",
+      "ثلاجات وغسالات ومكيفات وأفران وأجهزة المطبخ الصغيرة بأثمنة واضحة بالدرهم ومعلومات دقيقة، مع التوصيل في المغرب والدفع عند الاستلام من متجر كوزينا.",
   },
   nav: {
     shop: "المتجر",
@@ -282,16 +286,16 @@ const ar: Dictionary = {
     home: "الرئيسية",
   },
   hero: {
-    eyebrow: "معرض رقمي · المغرب",
+    eyebrow: "أجهزة منزلية عبر الإنترنت في المغرب",
     title: "بيتك. بشكل مختلف.",
-    subtitle: "تجربة جديدة لعالم الأجهزة المنزلية في المغرب.",
+    subtitle: "تبريد وغسيل وطهي وتكييف وأجهزة صغيرة: قارن الموديلات، شاهد الثمن، وادفع عند الاستلام.",
     primary: "اكتشف التشكيلة",
     secondary: "تصفّح منتجاتنا",
     scroll: "مرّر للأسفل",
     chapters: [
       { k: "01", t: "الضوء", d: "خامات مطفأة وستانلس مصقول وخطوط واضحة." },
-      { k: "02", t: "البرودة", d: "640 لتراً مصممة كقطعة معمارية." },
-      { k: "03", t: "الحرارة", d: "طهي مضبوط بدقة الدرجة." },
+      { k: "02", t: "البرودة", d: "من الميني بار إلى الثلاجة العائلية والمجمد الصندوقي." },
+      { k: "03", t: "الحرارة", d: "أفران وبلاكات وقلايات هوائية للطبخ كل يوم." },
     ],
   },
   home: {
@@ -302,7 +306,7 @@ const ar: Dictionary = {
     bestSellers: "الأكثر مبيعاً",
     bestSellersTitle: "اختيارات المغاربة",
     newArrivals: "جديدنا",
-    newArrivalsTitle: "وصل هذا الموسم",
+    newArrivalsTitle: "آخر ما أضفنا إلى المتجر",
     brands: "العلامات",
     brandsTitle: "تسوّق حسب العلامة",
     collections: "التشكيلات",
@@ -314,7 +318,7 @@ const ar: Dictionary = {
     guidesTitle: "اختر دون أن تخطئ.",
     kitchen: "المطبخ التفاعلي",
     kitchenTitle: "ادخل إلى المطبخ.",
-    kitchenText: "اختر جهازاً لاكتشاف المنتج.",
+    kitchenText: "اضغط على نقطة لرؤية المنتج وثمنه. الديكور رسم توضيحي، والأجهزة المرسومة ليست الموديلات المعروضة للبيع.",
     services: "الخدمات",
     newsletter: "نشرة كوزينا",
     newsletterTitle: "الجديد والعروض، مرة في الشهر.",
@@ -331,9 +335,10 @@ const ar: Dictionary = {
   services: [
     { t: "توصيل إلى كل المغرب", d: "خلال 24 إلى 72 ساعة في المدن الكبرى، مع إظهار الرسوم قبل التأكيد." },
     { t: "الدفع عند الاستلام", d: "ادفع نقداً عند استلام طلبك في المدن المشمولة." },
-    { t: "ضمان المصنّع", d: "مدة الضمان مذكورة في كل صفحة منتج." },
+    { t: "ضمان واضح", d: "عندما يكون المنتج مضموناً تجد المدة في صفحته." },
     { t: "استشارة عبر واتساب", d: "عندك سؤال قبل الشراء؟ راسلنا." },
   ],
+  serviceMail: { t: "عندك سؤال؟", d: "راسلنا عبر البريد الإلكتروني قبل الشراء." },
   product: {
     brand: "العلامة",
     sku: "المرجع",
@@ -363,7 +368,7 @@ const ar: Dictionary = {
     previousPrice: "السعر السابق",
     demo: "منتج تجريبي",
     demoNote: "منتج وعلامة وهميان، معروضان لتجربة المتجر.",
-    gallery: { studio: "استوديو", model: "ثلاثي الأبعاد", lifestyle: "في البيت", dimensions: "الأبعاد", video: "فيديو", spin: "360°" },
+    gallery: { photos: "الصور", studio: "استوديو", model: "ثلاثي الأبعاد", lifestyle: "في البيت", dimensions: "الأبعاد", video: "فيديو", spin: "360°" },
     open: "فتح",
     closeParts: "إغلاق",
     rotateHint: "اسحب للتدوير · قرّب بإصبعين للتكبير",
@@ -376,6 +381,8 @@ const ar: Dictionary = {
   },
   catalog: {
     title: "كل المنتجات",
+    advice: "كيف تختار",
+    seeAlso: "شاهد أيضاً",
     results: "{n} منتجاً",
     result1: "منتج واحد",
     filters: "التصفية",
@@ -452,8 +459,8 @@ const ar: Dictionary = {
       phone: "رقم مغربي غير صالح (06 أو 07 أو 05).",
       city: "اختر مدينة.",
       address: "أدخل عنوان التوصيل.",
-      generic: "تعذر تسجيل الطلب. أعد المحاولة أو اطلب عبر واتساب.",
-      offline: "المتجر غير متصل بقاعدة الطلبات حالياً. اطلب عبر واتساب.",
+      generic: "تعذر تسجيل الطلب. أعد المحاولة بعد دقائق.",
+      offline: "المتجر غير متاح مؤقتاً. أعد المحاولة بعد دقائق.",
     },
     secure: "نستعمل معلوماتك فقط لتوصيل طلبك.",
   },

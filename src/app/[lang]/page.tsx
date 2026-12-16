@@ -16,6 +16,7 @@ import {
 import { JsonLd } from "@/components/seo/json-ld";
 import { ProductRotation } from "@/components/three/product-rotation";
 import { isLocale } from "@/lib/i18n/config";
+import { rankBrands } from "@/lib/brand-text";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { parseKitchenItems, type KitchenSlotKey, type SceneProduct } from "@/lib/kitchen";
 import { genuineDiscount } from "@/lib/money";
@@ -81,10 +82,10 @@ export default async function HomePage() {
     bestsellers: <ProductSection key="bestsellers" {...base} {...common} eyebrow={dict.home.bestSellers} title={dict.home.bestSellersTitle} products={best} listName="best_sellers" viewAll="/boutique?sort=relevance" tone="sand" />,
     collections: <CollectionsSection key="collections" {...base} collections={boot.collections} />,
     new: <ProductSection key="new" {...base} {...common} eyebrow={dict.home.newArrivals} title={dict.home.newArrivalsTitle} products={fresh} listName="new_arrivals" viewAll="/boutique?sort=new" />,
-    brands: <BrandsSection key="brands" {...base} brands={boot.brands} counts={counts("brand")} />,
+    brands: <BrandsSection key="brands" {...base} brands={rankBrands(boot.brands, products).slice(0, 12)} counts={counts("brand")} />,
     offers: <OffersSection key="offers" {...base} {...common} products={offers} />,
     guides: <GuidesSection key="guides" {...base} posts={posts} />,
-    services: <ServicesSection key="services" {...base} />,
+    services: <ServicesSection key="services" {...base} whatsapp={boot.settings.whatsapp} />,
     newsletter: <NewsletterSection key="newsletter" {...base} />,
   };
 

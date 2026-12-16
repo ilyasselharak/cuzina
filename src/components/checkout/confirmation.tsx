@@ -1,5 +1,6 @@
 "use client";
 
+import { isRealPhone } from "@/lib/contact";
 import { useQuery } from "convex/react";
 import { CheckCircle2 } from "lucide-react";
 import Image from "next/image";
@@ -62,9 +63,11 @@ function Done({ number, whatsapp, order }: { number: string; whatsapp: string; o
       )}
       <div className="mt-10 flex flex-wrap justify-center gap-3">
         <Link href={href("/")} className={buttonClass("primary", "md")}>{dict.confirmation.back}</Link>
-        <a href={`https://wa.me/${whatsapp}?text=${msg}`} target="_blank" rel="noopener noreferrer" className={buttonClass("whatsapp", "md")}>
-          <WhatsAppIcon className="h-[18px] w-[18px]" /> {dict.confirmation.whatsapp}
-        </a>
+        {isRealPhone(whatsapp) && (
+          <a href={`https://wa.me/${whatsapp}?text=${msg}`} target="_blank" rel="noopener noreferrer" className={buttonClass("whatsapp", "md")}>
+            <WhatsAppIcon className="h-[18px] w-[18px]" /> {dict.confirmation.whatsapp}
+          </a>
+        )}
       </div>
     </div>
   );

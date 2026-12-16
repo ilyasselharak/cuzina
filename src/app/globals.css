@@ -153,6 +153,13 @@ html[lang="ar"] .eyebrow {
     margin-bottom: 0.8rem;
     color: var(--color-forest);
   }
+  .prose-cuzina h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-top: 1.8rem;
+    margin-bottom: 0.45rem;
+    color: var(--color-forest);
+  }
   .prose-cuzina p {
     margin-bottom: 1.1rem;
     line-height: 1.8;

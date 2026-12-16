@@ -71,7 +71,7 @@ export function PurchasePanel({ product, brandName, categoryName, whatsapp, codE
           </p>
           <h1 className="mt-3 text-[clamp(1.8rem,3vw,2.6rem)] font-medium leading-[1.08] tracking-tight text-forest">{t(product.name)}</h1>
           <p className="mt-2 text-xs uppercase tracking-wider text-ink-500" dir="ltr">
-            {dict.product.sku} {variant?.sku ?? product.sku} · {product.modelRef}
+            {dict.product.sku} {variant?.sku ?? product.sku}{product.modelRef ? ` · ${product.modelRef}` : ""}
           </p>
         </div>
         <WishlistButton slug={product.slug} className="shrink-0 border border-line" />
@@ -136,7 +136,7 @@ export function PurchasePanel({ product, brandName, categoryName, whatsapp, codE
       <ul className="mt-7 space-y-3.5 text-[0.88rem] text-ink-600">
         <li className="flex gap-3"><Truck className="h-5 w-5 shrink-0 text-champagne-800" strokeWidth={1.4} />{dict.product.delivery}</li>
         {codEnabled && <li className="flex gap-3"><Wallet className="h-5 w-5 shrink-0 text-champagne-800" strokeWidth={1.4} />{dict.product.cod}</li>}
-        <li className="flex gap-3"><ShieldCheck className="h-5 w-5 shrink-0 text-champagne-800" strokeWidth={1.4} />{dict.product.warranty.replace("{n}", String(product.warrantyMonths))}</li>
+        {product.warrantyMonths > 0 && <li className="flex gap-3"><ShieldCheck className="h-5 w-5 shrink-0 text-champagne-800" strokeWidth={1.4} />{dict.product.warranty.replace("{n}", String(product.warrantyMonths))}</li>}
         <li><CompareButton slug={product.slug} className="!gap-3 !font-normal !text-[0.88rem] !text-ink-600 hover:!text-forest [&_svg]:h-5 [&_svg]:w-5 [&_svg]:text-champagne-800" /></li>
       </ul>
 

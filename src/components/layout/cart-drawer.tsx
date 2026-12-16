@@ -10,6 +10,7 @@ import { buttonClass } from "@/components/ui/button";
 import { track } from "@/lib/analytics";
 import { formatMAD } from "@/lib/money";
 import { useCart, useHydrated } from "@/lib/stores";
+import { isRealPhone } from "@/lib/contact";
 import { whatsappLink } from "@/lib/whatsapp";
 
 export function CartDrawer({ whatsapp }: { whatsapp: string }) {
@@ -45,16 +46,18 @@ export function CartDrawer({ whatsapp }: { whatsapp: string }) {
             >
               {dict.cart.checkout}
             </Link>
-            <a
-              href={whatsappLink(whatsapp, list.map((i) => ({ name: t(i.name), sku: i.sku, qty: i.qty, price: i.unitPrice })), locale)}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track("whatsapp_click", { value: subtotal, context: "cart" })}
-              className={buttonClass("whatsapp", "md", "w-full")}
-            >
-              <WhatsAppIcon className="h-[18px] w-[18px]" />
-              {dict.cart.whatsapp}
-            </a>
+            {isRealPhone(whatsapp) && (
+              <a
+                href={whatsappLink(whatsapp, list.map((i) => ({ name: t(i.name), sku: i.sku, qty: i.qty, price: i.unitPrice })), locale)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track("whatsapp_click", { value: subtotal, context: "cart" })}
+                className={buttonClass("whatsapp", "md", "w-full")}
+              >
+                <WhatsAppIcon className="h-[18px] w-[18px]" />
+                {dict.cart.whatsapp}
+              </a>
+            )}
           </div>
         )
       }
