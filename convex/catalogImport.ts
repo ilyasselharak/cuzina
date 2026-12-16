@@ -145,6 +145,41 @@ export const batch = internalMutation({
   },
 });
 
+/**
+ * Re-applies the texts, specs, photos and address of ONE product after a correction in products.json:
+ *   npx convex run catalogImport:correct '{"sku":"CUZ-XXXXXX"}'
+ * Price, stock, status and home flags are kept as they are in Admin. A changed address is redirected.
+ */
+export const correct = internalMutation({
+  args: { sku: v.string() },
+  handler: async (ctx, { sku }) => {
+    const p = catalog.find((x) => x.sku === sku);
+    const row = await ctx.db.query("products").withIndex("by_sku", (q) => q.eq("sku", sku)).first();
+    if (!p || !row) throw new Error(`Produit introuvable : ${sku}`);
+    const owner = await ctx.db.query("products").withIndex("by_slug", (q) => q.eq("slug", p.slug)).first();
+    if (owner && owner._id !== row._id) throw new Error(`Adresse déjà utilisée : ${p.slug}`);
+    const stock = (await ctx.db.query("inventory").withIndex("by_product", (q) => q.eq("productId", row._id)).collect()).find((s) => s.sku === sku)?.stock ?? 0;
+    const now = Date.now();
+    await ctx.db.patch(row._id, {
+      slug: p.slug,
+      modelRef: p.modelRef,
+      attributes: p.attributes as Record<string, number | string>,
+      dimensions: p.dimensions,
+      warrantyMonths: p.warrantyMonths,
+      updatedAt: now,
+    });
+    await writeProductChildren(ctx, row._id, { ...p, id: "", stock, variants: [], hotspots: [], demo: false, updatedAt: now });
+    await refreshCard(ctx, row._id);
+    if (row.slug !== p.slug)
+      for (const prefix of ["", "/fr"]) {
+        const from = `${prefix}/produit/${row.slug}`;
+        if (!(await ctx.db.query("redirects").withIndex("by_from", (q) => q.eq("from", from)).first()))
+          await ctx.db.insert("redirects", { from, to: `${prefix}/produit/${p.slug}`, statusCode: 301 });
+      }
+    return { from: row.slug, to: p.slug, price: row.price, stock };
+  },
+});
+
 /** Last step, once every real product is in: the shop is never empty in between. */
 export const retireDemo = internalMutation({
   args: {},

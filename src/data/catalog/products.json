@@ -790,21 +790,21 @@
  },
  {
   "sku": "CUZ-89ANRX",
-  "slug": "climatiseur-samsung-ai-wifi-12000-btu-inverter",
-  "modelRef": "",
+  "slug": "climatiseur-samsung-ai-wifi-18000-btu-inverter",
+  "modelRef": "AR50F18C1RH",
   "brand": "samsung",
   "category": "climatiseurs",
   "name": {
-   "fr": "Climatiseur Samsung AI WiFi 12 000 BTU Inverter",
-   "ar": "مكيف Samsung AI إنفرتر 12000 BTU مع WiFi"
+   "fr": "Climatiseur Samsung AI WiFi 18 000 BTU Inverter",
+   "ar": "مكيف Samsung AI إنفرتر 18000 BTU مع WiFi"
   },
   "short": {
    "fr": "Split Samsung connecté : réglez la pièce depuis votre téléphone avant de rentrer.",
    "ar": "مكيف Samsung متصل: اضبط حرارة الغرفة من هاتفك قبل وصولك."
   },
   "description": {
-   "fr": "La fonction AI adapte le réglage à vos habitudes et le moteur Inverter module la puissance.\n\n## Pour quel usage ?\n\nCette puissance couvre une pièce d'environ 20 à 28 m² sous plafond normal. Visez le bas de la fourchette si la pièce est sous le toit ou reçoit le soleil l'après-midi.\n\n## Avant de commander\n\nLa pose n'est pas comprise dans le prix. Faites contrôler par l'installateur la distance entre les deux unités, l'écoulement de l'eau et la ligne électrique.",
-   "ar": "وظيفة AI تكيّف الإعدادات مع عاداتك، ومحرك الإنفرتر يضبط القوة حسب الحاجة.\n\n## لأي استعمال؟\n\nهذه القوة تغطي غرفة من حوالي 20 إلى 28 م² بسقف عادي. إذا كانت الغرفة تحت السطح أو معرضة لشمس العصر فاحسب على الرقم الأصغر.\n\n## قبل الطلب\n\nالتركيب غير مشمول في الثمن. اطلب من المركب التحقق من المسافة بين الوحدتين ومن تصريف الماء والخط الكهربائي."
+   "fr": "La fonction AI adapte le réglage à vos habitudes et le moteur Inverter module la puissance.\n\n## Pour quel usage ?\n\nCette puissance couvre une pièce d'environ 30 à 40 m² sous plafond normal. Visez le bas de la fourchette si la pièce est sous le toit ou reçoit le soleil l'après-midi.\n\n## Avant de commander\n\nLa pose n'est pas comprise dans le prix. Faites contrôler par l'installateur la distance entre les deux unités, l'écoulement de l'eau et la ligne électrique.",
+   "ar": "وظيفة AI تكيّف الإعدادات مع عاداتك، ومحرك الإنفرتر يضبط القوة حسب الحاجة.\n\n## لأي استعمال؟\n\nهذه القوة تغطي غرفة من حوالي 30 إلى 40 م² بسقف عادي. إذا كانت الغرفة تحت السطح أو معرضة لشمس العصر فاحسب على الرقم الأصغر.\n\n## قبل الطلب\n\nالتركيب غير مشمول في الثمن. اطلب من المركب التحقق من المسافة بين الوحدتين ومن تصريف الماء والخط الكهربائي."
   },
   "price": 5599,
   "stock": 10,
@@ -815,7 +815,7 @@
    "ete"
   ],
   "attributes": {
-   "btu": 12000
+   "btu": 18000
   },
   "warrantyMonths": 12,
   "specs": [
@@ -829,8 +829,8 @@
      "ar": "قوة التبريد"
     },
     "value": {
-     "fr": "12000 BTU/h",
-     "ar": "12000 BTU/h"
+     "fr": "18000 BTU/h",
+     "ar": "18000 BTU/h"
     }
    },
    {
@@ -892,10 +892,10 @@
   ],
   "images": [
    {
-    "src": "/images/catalog/climatiseur-samsung-ai-wifi-12000-btu-inverter.webp",
+    "src": "/images/catalog/climatiseur-samsung-ai-wifi-18000-btu-inverter.webp",
     "alt": {
-     "fr": "Climatiseur Samsung AI WiFi 12 000 BTU Inverter",
-     "ar": "مكيف Samsung AI إنفرتر 12000 BTU مع WiFi"
+     "fr": "Climatiseur Samsung AI WiFi 18 000 BTU Inverter",
+     "ar": "مكيف Samsung AI إنفرتر 18000 BTU مع WiFi"
     },
     "kind": "studio",
     "width": 1200,
@@ -905,12 +905,12 @@
   "faq": [
    {
     "q": {
-     "fr": "Quelle surface pour un climatiseur de 12 000 BTU ?",
-     "ar": "كم متراً يغطي مكيف 12000 BTU؟"
+     "fr": "Quelle surface pour un climatiseur de 18 000 BTU ?",
+     "ar": "كم متراً يغطي مكيف 18000 BTU؟"
     },
     "a": {
-     "fr": "Entre 20 et 28 m² environ, en comptant 500 BTU par mètre carré. L'isolation, l'étage et l'orientation changent ce résultat.",
-     "ar": "بين 20 و28 م² تقريباً على أساس 500 وحدة لكل متر مربع. العزل والطابق واتجاه الغرفة يغيرون النتيجة."
+     "fr": "Entre 30 et 40 m² environ, en comptant 500 BTU par mètre carré. L'isolation, l'étage et l'orientation changent ce résultat.",
+     "ar": "بين 30 و40 م² تقريباً على أساس 500 وحدة لكل متر مربع. العزل والطابق واتجاه الغرفة يغيرون النتيجة."
     }
    },
    {
