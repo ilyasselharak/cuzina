@@ -24,6 +24,7 @@ export const saveCategory = mutation({
     name: vL10n,
     tagline: vL10n,
     description: vL10n,
+    guide: v.optional(vL10n),
     synonyms: v.array(v.string()),
     image: v.string(),
     filters: v.array(v.string()),

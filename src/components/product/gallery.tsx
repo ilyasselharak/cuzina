@@ -9,6 +9,7 @@ import { useI18n } from "@/components/providers/i18n";
 import { ProductRotation } from "@/components/three/product-rotation";
 import { use3DCapability } from "@/components/three/use-3d";
 import { cn } from "@/lib/utils";
+import { isRenderedImage, mediaFit } from "@/lib/media";
 import type { Product, ProductImage } from "@/lib/types";
 
 const Viewer3D = dynamic(() => import("@/components/three/product-viewer-3d"), {
@@ -25,8 +26,11 @@ type Mode = "studio" | "model" | "spin" | "lifestyle" | "dimensions" | "video";
 export function ProductGallery({ product }: { product: Product }) {
   const { dict, t } = useI18n();
   const cap = use3DCapability();
-  const studio = product.images.filter((i) => i.kind === "studio" || i.kind === "detail");
-  const lifestyle = product.images.filter((i) => i.kind === "lifestyle");
+  const rendered = isRenderedImage(product.images[0]?.src);
+  // Real products show every photo in one gallery; only the demo renders split studio / in-situ.
+  const shots = product.images.filter((i) => i.kind === "studio" || i.kind === "detail");
+  const studio = rendered && shots.length ? shots : product.images;
+  const lifestyle = rendered ? product.images.filter((i) => i.kind === "lifestyle") : [];
   const has3D = Boolean(product.model3d?.verified && product.dimensions);
   const modes: Mode[] = [
     "studio",
@@ -48,7 +52,7 @@ export function ProductGallery({ product }: { product: Product }) {
   const images = mode === "lifestyle" ? lifestyle : studio;
   const current = images[index] ?? images[0];
   const can3D = cap.ready && cap.webgl;
-  const labels: Record<Mode, string> = { ...dict.product.gallery, model: dict.product.gallery.model };
+  const labels: Record<Mode, string> = { ...dict.product.gallery, ...(rendered ? {} : { studio: dict.product.gallery.photos }) };
 
 
 
@@ -74,6 +78,7 @@ export function ProductGallery({ product }: { product: Product }) {
               if (m === "model") setVisited3D(true);
             }}
             className={cn(
+              modes.length < 2 && "hidden",
               "h-9 shrink-0 rounded-full px-4 text-[0.78rem] font-semibold transition",
               mode === m ? "bg-forest text-ivory" : "border border-line-strong text-forest hover:border-forest",
             )}
@@ -83,9 +88,9 @@ export function ProductGallery({ product }: { product: Product }) {
         ))}
       </div>
 
-      <div ref={stage} className="relative aspect-[4/5] overflow-hidden bg-[#eee8dc] [&:fullscreen]:aspect-auto" role="tabpanel">
+      <div ref={stage} className={cn("relative overflow-hidden [&:fullscreen]:aspect-auto", rendered ? "aspect-[4/5] bg-[#eee8dc]" : "aspect-square bg-white")} role="tabpanel">
         {(mode === "studio" || mode === "lifestyle") && current && (
-          <ZoomImage image={current} alt={t(current.alt)} onOpen={() => setLightbox(index)} priority={mode === "studio" && index === 0} contain={mode === "lifestyle"}>
+          <ZoomImage image={current} alt={t(current.alt)} onOpen={() => setLightbox(index)} priority={index === 0}>
             {mode === "studio" && index === 0 && showHotspots && (
               <ImageHotspots product={product} active={activeHotspot} onSelect={setActiveHotspot} />
             )}
@@ -169,9 +174,9 @@ export function ProductGallery({ product }: { product: Product }) {
                 onClick={() => setIndex(i)}
                 aria-label={t(im.alt)}
                 aria-current={i === index}
-                className={cn("relative block aspect-[4/5] w-full overflow-hidden bg-[#eee8dc] outline-offset-2 transition", i === index ? "ring-1 ring-forest" : "opacity-70 hover:opacity-100")}
+                className={cn("relative block w-full overflow-hidden outline-offset-2 transition", rendered ? "aspect-[4/5] bg-[#eee8dc]" : "aspect-square bg-white", i === index ? "ring-1 ring-forest" : "opacity-70 hover:opacity-100")}
               >
-                <Image src={im.src} alt="" fill sizes="120px" className="object-cover" />
+                <Image src={im.src} alt="" fill sizes="120px" className={mediaFit(im.src)} />
               </button>
             </li>
           ))}
@@ -202,7 +207,7 @@ function ToolButton({ children, onClick, pressed, label }: { children: React.Rea
 }
 
 /** Hover-to-zoom on desktop (follows the cursor), tap opens the full-screen gallery. */
-function ZoomImage({ image, alt, onOpen, priority, contain, children }: { image: ProductImage; alt: string; onOpen: () => void; priority?: boolean; contain?: boolean; children?: React.ReactNode }) {
+function ZoomImage({ image, alt, onOpen, priority, children }: { image: ProductImage; alt: string; onOpen: () => void; priority?: boolean; children?: React.ReactNode }) {
   const { dict } = useI18n();
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
   return (
@@ -223,7 +228,7 @@ function ZoomImage({ image, alt, onOpen, priority, contain, children }: { image:
           priority={priority}
           quality={90}
           sizes="(max-width: 1024px) 100vw, 58vw"
-          className={cn("transition-transform duration-300 ease-out", contain ? "object-cover" : "object-cover")}
+          className={cn("transition-transform duration-300 ease-out", mediaFit(image.src))}
           style={zoom ? { transform: "scale(1.9)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : undefined}
         />
       </button>
@@ -347,7 +352,7 @@ function Lightbox({ images, start, onClose, t }: { images: ProductImage[]; start
       role="dialog"
       aria-modal="true"
       aria-label={t(img.alt)}
-      className="fixed inset-0 z-[95] bg-[#ebe5d9]"
+      className={cn("fixed inset-0 z-[95]", isRenderedImage(img.src) ? "bg-[#ebe5d9]" : "bg-white")}
       onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
         if (touch.current === null) return;

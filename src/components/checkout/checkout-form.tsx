@@ -19,6 +19,7 @@ import { normalizeMoroccanPhone } from "@/lib/phone";
 import { useCart, useHydrated, type CartItem } from "@/lib/stores";
 import { cn } from "@/lib/utils";
 import type { DeliveryZone, SiteSettings } from "@/lib/types";
+import { isRealPhone } from "@/lib/contact";
 import { whatsappLink } from "@/lib/whatsapp";
 
 type Props = { zones: DeliveryZone[]; settings: SiteSettings };
@@ -235,7 +236,7 @@ function CheckoutForm({
             <Lock className="h-4 w-4" strokeWidth={1.8} />
             {state === "sending" ? dict.checkout.placing : `${dict.checkout.place} · ${formatMAD(totals.total, locale)}`}
           </button>
-          {settings.whatsappOrderEnabled && (
+          {settings.whatsappOrderEnabled && isRealPhone(settings.whatsapp) && (
             <a href={waLink} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_click", { value: totals.total, context: "checkout" })} className={buttonClass("whatsapp", "md", "mt-3 w-full")}>
               <WhatsAppIcon className="h-[18px] w-[18px]" /> {dict.checkout.orWhatsapp}
             </a>

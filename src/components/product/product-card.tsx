@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useI18n } from "@/components/providers/i18n";
 import { Badge } from "@/components/ui/badge";
 import { track, toItem } from "@/lib/analytics";
+import { mediaFit, mediaFrame } from "@/lib/media";
 import { genuineDiscount } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/lib/types";
@@ -26,7 +27,7 @@ export function ProductCard({ product, ctx, layout = "grid", priority = false }:
 
   return (
     <article className={cn("group/card relative", layout === "list" && "grid grid-cols-[minmax(0,150px)_1fr] gap-5 border-b border-line pb-6 sm:grid-cols-[220px_1fr] sm:gap-8")}>
-      <div className="relative aspect-[4/5] overflow-hidden bg-[#eee8dc]">
+      <div className={cn("relative aspect-[4/5] overflow-hidden", mediaFrame(primary?.src))}>
         <Link href={url} onClick={onSelect} className="absolute inset-0" aria-label={t(product.name)}>
           {primary && (
             <Image
@@ -35,7 +36,7 @@ export function ProductCard({ product, ctx, layout = "grid", priority = false }:
               fill
               priority={priority}
               sizes={layout === "list" ? "(max-width: 640px) 150px, 220px" : "(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 25vw"}
-              className={cn("object-cover transition duration-[1200ms] ease-[var(--ease-out-expo)] group-hover/card:scale-[1.035]", secondary && "group-hover/card:opacity-0")}
+              className={cn(mediaFit(primary.src), "transition duration-[1200ms] ease-[var(--ease-out-expo)] group-hover/card:scale-[1.035]", secondary && "group-hover/card:opacity-0")}
             />
           )}
           {secondary && (
@@ -44,7 +45,7 @@ export function ProductCard({ product, ctx, layout = "grid", priority = false }:
               alt=""
               fill
               sizes={layout === "list" ? "220px" : "(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 25vw"}
-              className="scale-[1.035] object-cover opacity-0 transition duration-[1200ms] ease-[var(--ease-out-expo)] group-hover/card:scale-100 group-hover/card:opacity-100"
+              className={cn(mediaFit(secondary.src), "scale-[1.035] opacity-0 transition duration-[1200ms] ease-[var(--ease-out-expo)] group-hover/card:scale-100 group-hover/card:opacity-100")}
             />
           )}
         </Link>

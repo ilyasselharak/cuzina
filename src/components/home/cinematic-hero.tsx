@@ -87,7 +87,7 @@ export function CinematicHero({ slots }: { slots: Partial<Record<KitchenSlotKey,
     <section ref={section} aria-labelledby="hero-title" className={cn("relative bg-forest-950", story ? "h-[340vh]" : "h-[100svh]")}>
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div data-hero-poster className="absolute inset-0 origin-center">
-          <Poster alt={dict.hero.subtitle} />
+          <Poster alt={dict.hero.eyebrow} />
         </div>
         {enable3D && (
           <div className={cn("absolute inset-0 transition-opacity duration-[1400ms]", ready ? "opacity-100" : "opacity-0")}>
@@ -101,9 +101,9 @@ export function CinematicHero({ slots }: { slots: Partial<Record<KitchenSlotKey,
 
         <div className="container-x relative flex h-full flex-col justify-end pb-[max(3.5rem,8vh)] text-ivory">
           <motion.div animate={{ opacity: chapter === 0 ? 1 : 0, y: chapter === 0 ? 0 : -30 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} className={cn("max-w-5xl", chapter !== 0 && "pointer-events-none")}>
-            <p className="eyebrow !text-champagne">{dict.hero.eyebrow}</p>
-            <h1 id="hero-title" className="mt-5 text-display font-medium">
-              {dict.hero.title}
+            <h1 id="hero-title">
+              <span className="eyebrow block !text-champagne">{dict.hero.eyebrow}</span>{" "}
+              <span className="mt-5 block text-display font-medium">{dict.hero.title}</span>
             </h1>
             <p className="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-ivory/80 sm:text-lg">{dict.hero.subtitle}</p>
             <div className="mt-9 flex flex-wrap gap-3">

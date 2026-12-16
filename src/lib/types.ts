@@ -6,11 +6,20 @@ export type CategorySlug =
   | "machines-a-laver"
   | "lave-vaisselle"
   | "fours-electriques"
+  | "plaques-de-cuisson"
   | "air-fryers"
+  | "grills-panineuses"
+  | "robots-petrins"
+  | "blenders-mixeurs"
   | "petit-electromenager"
+  | "climatiseurs"
+  | "chauffages"
+  | "ventilateurs"
+  /** Demo catalogue only: split into climatiseurs / chauffages / ventilateurs in the real one. */
   | "chauffage-climatisation"
   | "chauffe-eau"
-  | "tv-multimedia";
+  | "tv-multimedia"
+  | "entretien-maison";
 
 /** Filterable attribute keys. Each category declares which ones apply. */
 export type AttributeKey = "capacityL" | "capacityKg" | "powerW" | "screenIn" | "places" | "energyClass" | "btu";
@@ -25,6 +34,8 @@ export type Category = {
   image: string;
   filters: AttributeKey[];
   order: number;
+  /** Buying advice under the product list. Markdown-lite: blank-line paragraphs, "## " headings. */
+  guide?: L10n;
 };
 
 export type Brand = {

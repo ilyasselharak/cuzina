@@ -12,7 +12,7 @@ export async function GET() {
   const [boot, products] = await Promise.all([getBootstrap(), getProducts()]);
   const brand = new Map(boot.brands.map((b) => [b.slug, b.name]));
   const cats = new Map(boot.categories.map((c) => [c.slug, c.name.fr]));
-  const fee = Math.min(...boot.deliveryZones.map((z) => z.fee));
+  const fee = Math.max(0, ...boot.deliveryZones.map((z) => z.fee));
   const real = withoutDemo(products);
   const items = await Promise.all(
     real.map(async (card) => {
@@ -29,7 +29,7 @@ ${p.images.slice(1, 6).map((i) => `<g:additional_image_link>${absoluteUrl(i.src)
 <g:price>${(sale ? p.compareAtPrice! : p.price).toFixed(2)} MAD</g:price>
 ${sale ? `<g:sale_price>${p.price.toFixed(2)} MAD</g:sale_price>` : ""}
 <g:brand>${esc(brand.get(p.brand) ?? p.brand)}</g:brand>
-<g:mpn>${esc(p.modelRef)}</g:mpn>
+${p.modelRef ? `<g:mpn>${esc(p.modelRef)}</g:mpn>` : ""}
 <g:condition>new</g:condition>
 <g:product_type>${esc(cats.get(p.category) ?? p.category)}</g:product_type>
 <g:shipping><g:country>MA</g:country><g:price>${fee.toFixed(2)} MAD</g:price></g:shipping>

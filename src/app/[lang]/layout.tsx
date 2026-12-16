@@ -12,7 +12,10 @@ import { I18nProvider } from "@/components/providers/i18n";
 import { dir, isLocale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { SITE } from "@/lib/site";
-import { getBootstrap } from "@/server/catalog";
+import { rankBrands } from "@/lib/brand-text";
+import { isDemo } from "@/lib/demo";
+import { genuineDiscount } from "@/lib/money";
+import { getBootstrap, getProducts } from "@/server/catalog";
 import { getLocale } from "@/server/locale";
 
 const manrope = Manrope({ subsets: ["latin", "latin-ext"], variable: "--font-manrope", display: "swap" });
@@ -50,7 +53,9 @@ export const viewport: Viewport = {
 export default async function LocaleLayout({ children }: LayoutProps<"/[lang]">) {
   const lang = await getLocale();
   const dict = getDictionary(lang);
-  const boot = await getBootstrap();
+  const [boot, products] = await Promise.all([getBootstrap(), getProducts()]);
+  const hasDemo = products.some(isDemo);
+  const hasOffers = products.some((p) => genuineDiscount(p.price, p.compareAtPrice));
   const a = boot.settings.analytics;
   const navCategories = boot.categories.map(({ slug, name, tagline, image, synonyms }) => ({ slug, name, tagline, image, synonyms }));
   return (
@@ -62,10 +67,10 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[lang]">)
         <I18nProvider locale={lang} dict={dict}>
           <ConvexProvider>
             <Suspense fallback={<div className="fixed inset-x-0 top-0 z-50 h-[var(--header-h)]" aria-hidden />}>
-              <Header categories={navCategories} brands={boot.brands.map(({ slug, name }) => ({ slug, name }))} />
+              <Header categories={navCategories} brands={rankBrands(boot.brands, products).slice(0, 12).map(({ slug, name }) => ({ slug, name }))} hasOffers={hasOffers} hasDemo={hasDemo} />
             </Suspense>
             <main id="main">{children}</main>
-            <Footer locale={lang} dict={dict} categories={boot.categories} settings={boot.settings} />
+            <Footer locale={lang} dict={dict} categories={boot.categories} settings={boot.settings} hasDemo={hasDemo} />
             <CartDrawer whatsapp={boot.settings.whatsapp} />
             <Suspense>
               <CompareBar />

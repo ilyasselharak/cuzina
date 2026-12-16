@@ -5,10 +5,16 @@ import { isDemo, withoutDemo } from "./demo";
 
 const realProduct: Product = { ...demo.products[0], slug: "real-frigo-x1", demo: false };
 const realBrand = { ...demo.brands[0], slug: "real-brand", demo: false };
+const tinyBrand = { ...demo.brands[0], slug: "tiny-brand", demo: false };
+const branded: Product[] = [
+  { ...realProduct, slug: "real-a", brand: "real-brand" },
+  { ...realProduct, slug: "real-b", brand: "real-brand" },
+  { ...realProduct, slug: "real-c", brand: "tiny-brand" },
+];
 
 vi.mock("@/server/catalog", () => ({
-  getBootstrap: async () => ({ categories: demo.categories, brands: [...demo.brands, realBrand] }),
-  getProducts: async () => [...demo.products, realProduct],
+  getBootstrap: async () => ({ categories: demo.categories, brands: [...demo.brands, realBrand, tinyBrand] }),
+  getProducts: async () => [...demo.products, realProduct, ...branded],
   getPosts: async () => [],
 }));
 
@@ -33,6 +39,8 @@ describe("sitemap", () => {
     for (const b of demo.brands) expect(urls.some((u) => u.endsWith(`/marques/${b.slug}`))).toBe(false);
     expect(urls.filter((u) => u.endsWith(`/produit/${realProduct.slug}`))).toHaveLength(2);
     expect(urls.filter((u) => u.endsWith(`/marques/${realBrand.slug}`))).toHaveLength(2);
+    // A brand with a single product repeats that product page: noindex, so not in the sitemap.
+    expect(urls.some((u) => u.endsWith(`/marques/${tinyBrand.slug}`))).toBe(false);
     expect(urls.filter((u) => u.includes("/categorie/"))).toHaveLength(demo.categories.length * 2);
   });
 });

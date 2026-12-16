@@ -15,7 +15,7 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[la
   const locale = isLocale(lang) ? lang : "ar";
   const [sp, products] = await Promise.all([searchParams, getProducts()]);
   const offers = products.filter((p) => genuineDiscount(p.price, p.compareAtPrice));
-  return pageMetadata({ locale, path: "/offres", page: canonicalPage(sp, offers.length, PAGE_SIZE), title: locale === "ar" ? "عروض وتخفيضات الأجهزة المنزلية" : "Offres et promotions électroménager", description: locale === "ar" ? "تخفيضات حقيقية على أسعار حقيقية." : "Des remises réelles sur des prix réellement pratiqués." });
+  return pageMetadata({ locale, path: "/offres", page: canonicalPage(sp, offers.length, PAGE_SIZE), title: locale === "ar" ? "عروض وتخفيضات الأجهزة المنزلية" : "Offres et promotions électroménager", description: locale === "ar" ? "تخفيضات حقيقية على أسعار حقيقية." : "Des remises réelles sur des prix réellement pratiqués.", noindex: offers.length === 0 });
 }
 
 export default async function OffersPage({ searchParams }: PageProps<"/[lang]/offres">) {

@@ -29,7 +29,7 @@ export default function Taxonomy() {
           <ul className="divide-y divide-line text-sm">
             {cats.map((c) => (
               <li key={c._id} className="flex items-center justify-between py-2.5">
-                <button type="button" className="text-left font-medium text-forest hover:underline" onClick={() => setCat({ id: c._id, slug: c.slug, name: c.name, tagline: c.tagline, description: c.description, synonyms: c.synonyms, image: c.image, filters: c.filters, order: c.order, active: c.active })}>{c.name.fr} <span className="text-ink-500" dir="rtl">· {c.name.ar}</span></button>
+                <button type="button" className="text-left font-medium text-forest hover:underline" onClick={() => setCat({ id: c._id, slug: c.slug, name: c.name, tagline: c.tagline, description: c.description, guide: c.guide, synonyms: c.synonyms, image: c.image, filters: c.filters, order: c.order, active: c.active })}>{c.name.fr} <span className="text-ink-500" dir="rtl">· {c.name.ar}</span></button>
                 <span className="text-xs text-ink-500">{c.productCount} produits{!c.active && " · masquée"}</span>
               </li>
             ))}
@@ -53,6 +53,7 @@ export default function Taxonomy() {
             <L10nField label="Nom" value={cat.name} onChange={(name) => setCat({ ...cat, name, slug: cat.id ? cat.slug : slugify(name.fr) })} />
             <L10nField label="Accroche" value={cat.tagline} onChange={(tagline) => setCat({ ...cat, tagline })} />
             <L10nField label="Description (SEO)" value={cat.description} multiline onChange={(description) => setCat({ ...cat, description })} />
+            <L10nField label="Conseils d'achat (texte sous les produits ; « ## » pour un titre)" value={cat.guide ?? { ...E }} multiline onChange={(guide) => setCat({ ...cat, guide })} />
             <div className="grid gap-4 sm:grid-cols-3">
               <TextInput label="Slug" value={cat.slug} onChange={(e) => setCat({ ...cat, slug: slugify(e.target.value) })} />
               <TextInput label="Image" value={cat.image} onChange={(e) => setCat({ ...cat, image: e.target.value })} />

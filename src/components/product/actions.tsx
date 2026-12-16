@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useI18n } from "@/components/providers/i18n";
 import { track, toItem } from "@/lib/analytics";
 import { useCart, useCompare, useHydrated, useWishlist } from "@/lib/stores";
+import { isRealPhone } from "@/lib/contact";
 import { whatsappLink } from "@/lib/whatsapp";
 import { absoluteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -108,6 +109,7 @@ export function WhatsAppOrder({ product, sku, qty = 1, number, className, compac
   const { dict, locale, href, t } = useI18n();
   const v = product.variants.find((x) => x.sku === sku) ?? product.variants[0];
   const price = product.price + (v?.priceDelta ?? 0);
+  if (!isRealPhone(number)) return null;
   const link = whatsappLink(number, [{ name: t(product.name) + (v ? ` — ${t(v.label)}` : ""), sku: v?.sku ?? product.sku, qty, price }], locale, absoluteUrl(href(`/produit/${product.slug}`)));
   return (
     <a

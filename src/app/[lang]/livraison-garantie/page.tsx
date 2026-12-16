@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/livraison-
     locale,
     path: "/livraison-garantie",
     title: locale === "ar" ? "التوصيل والضمان في المغرب" : "Livraison et garantie au Maroc",
-    description: locale === "ar" ? "رسوم التوصيل حسب المدينة، المدة، الدفع عند الاستلام والضمان." : "Frais de livraison par ville, délais, paiement à la livraison et garantie.",
+    description: locale === "ar" ? "رسوم ومدة التوصيل لكل مدينة مغربية، شروط الدفع عند الاستلام، الضمان وما يجب فحصه عند استلام جهازك من كوزينا." : "Frais et délais de livraison ville par ville, paiement à la réception, garantie et points à vérifier quand votre appareil arrive.",
   });
 }
 
@@ -58,8 +58,8 @@ export default async function DeliveryPage() {
             <h2 className="text-title font-medium text-forest">{ar ? "الضمان" : "Garantie"}</h2>
             <p className="mt-4 leading-relaxed text-ink-600">
               {ar
-                ? "كل منتج يحمل ضمان المصنّع بالمدة المذكورة في صفحته. احتفظوا بالفاتورة، وراسلونا عبر واتساب لأي طلب خدمة ما بعد البيع."
-                : "Chaque produit bénéficie de la garantie constructeur indiquée sur sa fiche. Conservez votre facture et contactez-nous sur WhatsApp pour toute demande de service après-vente."}
+                ? "عندما يكون المنتج مضموناً تجدون المدة في صفحته. احتفظوا بالفاتورة والعلبة، واتصلوا بنا لأي طلب خدمة ما بعد البيع."
+                : "Quand un produit est garanti, la durée est indiquée sur sa fiche. Conservez la facture et l'emballage, et contactez-nous pour toute demande de service après-vente."}
             </p>
           </div>
           <div>

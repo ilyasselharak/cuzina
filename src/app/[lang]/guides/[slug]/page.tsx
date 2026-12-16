@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { ProductGrid } from "@/components/catalog/product-grid";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
+import { RichText } from "@/components/ui/rich-text";
 import { isLocale, localePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { absoluteUrl, SITE } from "@/lib/site";
@@ -42,7 +43,6 @@ async function Guide({ params }: PageProps<"/[lang]/guides/[slug]">) {
   if (!p) notFound();
   const related = products.filter((x) => x.category === p.category).slice(0, 4);
   const cat = boot.categories.find((c) => c.slug === p.category);
-  const blocks = p.body[locale].split(/\n{2,}/);
   return (
     <article className="pb-24 pt-[calc(var(--header-h)+1.75rem)]">
       <JsonLd
@@ -70,7 +70,7 @@ async function Guide({ params }: PageProps<"/[lang]/guides/[slug]">) {
           <Image src={p.cover} alt="" fill priority sizes="(max-width: 1024px) 100vw, 1024px" className="object-cover" />
         </div>
         <div className="prose-cuzina mx-auto mt-14 max-w-2xl text-[1.05rem]">
-          {blocks.map((b, i) => (b.startsWith("## ") ? <h2 key={i}>{b.slice(3)}</h2> : <p key={i}>{b}</p>))}
+          <RichText text={p.body[locale]} />
         </div>
         {cat && (
           <p className="mx-auto mt-10 max-w-2xl">

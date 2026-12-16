@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProductGrid } from "@/components/catalog/product-grid";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
+import { isRealPhone } from "@/lib/contact";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { BlogPost, Brand, Category, Collection, Product } from "@/lib/types";
@@ -35,15 +36,17 @@ export function CategoryShowroom({ locale, dict, categories, counts }: Base & { 
           <p className="eyebrow">{dict.home.showroom}</p>
           <h2 id="showroom-title" className="mt-4 text-headline font-medium text-forest">{dict.home.showroomTitle}</h2>
         </div>
-        <p className="max-w-md text-[1.02rem] leading-relaxed text-ink-600 lg:justify-self-end">{locale === "ar" ? "عشرة أقسام، اختيار مدروس، ومعلومات واضحة لكل جهاز." : "Dix univers, une sélection resserrée et des informations claires pour chaque appareil."}</p>
+        <p className="max-w-md text-[1.02rem] leading-relaxed text-ink-600 lg:justify-self-end">{locale === "ar" ? `${categories.length} ${categories.length > 10 ? "قسماً" : "أقسام"} و${Object.values(counts).reduce((a, b) => a + b, 0)} جهازاً بأثمنة ومواصفات واضحة.` : `${categories.length} rayons et ${Object.values(counts).reduce((a, b) => a + b, 0)} appareils, avec le prix et les caractéristiques de chacun.`}</p>
       </div>
       <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12">
         {categories.map((c, i) => {
           const big = i < 2;
+          // 17 departments: 2 wide + 3 medium + rows of 4 on desktop, no orphan tile on phones.
+          const medium = !big && i < 5 && categories.length % 4 === 1;
           return (
-            <li key={c.slug} className={cn(big ? "col-span-2 sm:col-span-1 lg:col-span-6" : "lg:col-span-3")}>
+            <li key={c.slug} className={cn(big ? "col-span-2 sm:col-span-1 lg:col-span-6" : medium ? cn("lg:col-span-4", i === 2 && "max-lg:col-span-2") : "lg:col-span-3")}>
               <Link href={localePath(locale, `/categorie/${c.slug}`)} className="group relative block overflow-hidden bg-forest">
-                <div className={cn("relative", big ? "aspect-[4/5] sm:aspect-[5/6]" : "aspect-[4/5]")}>
+                <div className={cn("relative", big ? "aspect-[4/5] sm:aspect-[5/6]" : i === 2 && medium ? "aspect-[4/5] max-lg:aspect-[8/5]" : "aspect-[4/5]")}>
                   <Image src={c.image} alt={c.name[locale]} fill sizes={big ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 1024px) 50vw, 25vw"} className="object-cover transition duration-[1400ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.06]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-forest-950/10 to-transparent transition duration-700 group-hover:from-forest-950/90" />
                 </div>
@@ -217,11 +220,12 @@ export function GuidesSection({ locale, dict, posts }: Base & { posts: BlogPost[
 
 const SERVICE_ICONS = [Truck, Wallet, ShieldCheck, Headset];
 
-export function ServicesSection({ locale, dict }: Base) {
+export function ServicesSection({ locale, dict, whatsapp }: Base & { whatsapp: string }) {
+  const services = dict.services.map((s, i) => (i === 3 && !isRealPhone(whatsapp) ? dict.serviceMail : s));
   return (
     <section className="border-y border-line bg-ivory-200" aria-label={dict.home.services}>
       <ul className="container-x grid gap-px sm:grid-cols-2 lg:grid-cols-4">
-        {dict.services.map((s, i) => {
+        {services.map((s, i) => {
           const Icon = SERVICE_ICONS[i];
           return (
             <li key={s.t} className="flex gap-4 py-10 lg:px-6 lg:first:ps-0">

@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useI18n } from "@/components/providers/i18n";
 import { Modal } from "@/components/ui/overlay";
 import { track, toItem } from "@/lib/analytics";
+import { mediaFit, mediaFrame } from "@/lib/media";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/lib/types";
 import { AddToCartButton, WhatsAppOrder } from "./actions";
@@ -22,8 +23,8 @@ export function QuickView({ open, onClose, product, ctx }: { open: boolean; onCl
   return (
     <Modal open={open} onClose={onClose} label={`${dict.product.quickView} — ${t(product.name)}`}>
       <div className="grid md:grid-cols-[1.1fr_1fr]">
-        <div className="relative bg-[#eee8dc]">
-          <div className="relative aspect-[4/5]">{img && <Image src={img.src} alt={t(img.alt)} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />}</div>
+        <div className={cn("relative", mediaFrame(img?.src))}>
+          <div className="relative aspect-[4/5]">{img && <Image src={img.src} alt={t(img.alt)} fill sizes="(max-width: 768px) 100vw, 50vw" className={mediaFit(img.src)} />}</div>
           {product.images.length > 1 && (
             <div className="absolute inset-x-0 bottom-4 flex justify-center gap-2">
               {product.images.map((im, k) => (

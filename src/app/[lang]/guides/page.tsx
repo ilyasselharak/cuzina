@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { GuidesSection } from "@/components/home/sections";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { pageMetadata } from "@/server/metadata";
@@ -17,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/guides">):
     locale,
     path: "/guides",
     title: locale === "ar" ? "أدلة شراء الأجهزة المنزلية" : "Guides d'achat électroménager",
-    description: locale === "ar" ? "كيف تختار ثلاجتك وغسالتك ومكيفك وسخان الماء: نصائح واضحة." : "Comment choisir son frigo, sa machine à laver, son climatiseur ou son chauffe-eau : nos conseils clairs.",
+    description: locale === "ar" ? "كيف تختار ثلاجتك وغسالتك ومكيفك وسخان الماء؟ أدلة قصيرة بالأرقام: السعة والقوة والاستهلاك وما يجب قياسه قبل الشراء." : "Comment choisir son frigo, sa machine à laver, son climatiseur ou son chauffe-eau : nos conseils clairs.",
   });
 }
 
@@ -25,7 +24,6 @@ export default async function GuidesPage() {
   const locale = await getLocale();
   const dict = getDictionary(locale);
   const posts = await getPosts();
-  void GuidesSection;
   return (
     <div className="container-x pb-24 pt-[calc(var(--header-h)+3rem)]">
       <PageIntro eyebrow={dict.home.guides} title={dict.home.guidesTitle} />
