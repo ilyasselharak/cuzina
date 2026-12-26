@@ -50,6 +50,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+/** Cuzina's own Google Tag Manager container; the ID typed in admin → Paramètres replaces it. */
+const DEFAULT_GTM_ID = "GTM-KZWVMSF4";
+
 export default async function LocaleLayout({ children }: LayoutProps<"/[lang]">) {
   const lang = await getLocale();
   const dict = getDictionary(lang);
@@ -75,7 +78,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[lang]">)
             <Suspense>
               <CompareBar />
             </Suspense>
-            <AnalyticsScripts ga4={a.ga4 || process.env.NEXT_PUBLIC_GA4_ID} gtm={a.gtm || process.env.NEXT_PUBLIC_GTM_ID} metaPixel={a.metaPixel || process.env.NEXT_PUBLIC_META_PIXEL_ID} />
+            <AnalyticsScripts ga4={a.ga4 || process.env.NEXT_PUBLIC_GA4_ID} gtm={a.gtm || process.env.NEXT_PUBLIC_GTM_ID || DEFAULT_GTM_ID} metaPixel={a.metaPixel || process.env.NEXT_PUBLIC_META_PIXEL_ID} />
           </ConvexProvider>
         </I18nProvider>
       </body>
