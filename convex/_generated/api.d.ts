@@ -22,6 +22,7 @@ import type * as admin_system from "../admin/system.js";
 import type * as admin_taxonomy from "../admin/taxonomy.js";
 import type * as catalog from "../catalog.js";
 import type * as catalogImport from "../catalogImport.js";
+import type * as darnaOrders from "../darnaOrders.js";
 import type * as http from "../http.js";
 import type * as lib_auth from "../lib/auth.js";
 import type * as lib_pricing from "../lib/pricing.js";
@@ -53,6 +54,7 @@ declare const fullApi: ApiFromModules<{
   "admin/taxonomy": typeof admin_taxonomy;
   catalog: typeof catalog;
   catalogImport: typeof catalogImport;
+  darnaOrders: typeof darnaOrders;
   http: typeof http;
   "lib/auth": typeof lib_auth;
   "lib/pricing": typeof lib_pricing;

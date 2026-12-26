@@ -89,6 +89,9 @@ Live: **https://cuzina.vercel.app** (Vercel project `cuzina`, Convex production 
 3. Vercel env (production): `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONVEX_URL`,
    `NEXT_PUBLIC_CONVEX_SITE_URL`, `NEXT_PUBLIC_WHATSAPP_NUMBER`.
    Convex prod env: `BETTER_AUTH_SECRET`, `SITE_URL` (`npx convex env set … --prod`).
+   To send each new order to the Electro Darna admin, also set `ELECTRODARNA_ORDERS_URL` and
+   `ELECTRODARNA_ORDERS_KEY` there (Convex, not Vercel). Orders missed before that:
+   `npx convex run darnaOrders:resend '{"since":<ms>}' --prod`.
 4. Custom domain: add it in Vercel, then update `NEXT_PUBLIC_SITE_URL` (Vercel) and `SITE_URL`
    (Convex prod) and redeploy. Submit `/sitemap.xml` in Search Console and
    `/feeds/google-merchant.xml` in Merchant Center (real products only).

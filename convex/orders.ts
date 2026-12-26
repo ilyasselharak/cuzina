@@ -1,4 +1,5 @@
 import { ConvexError, v } from "convex/values";
+import { internal } from "./_generated/api";
 import { mutation, query } from "./_generated/server";
 import { getViewer } from "./lib/auth";
 import { priceLines, quoteTotals } from "./lib/pricing";
@@ -147,6 +148,7 @@ export const create = mutation({
       source: "web",
       createdAt: now,
     });
+    await ctx.scheduler.runAfter(0, internal.darnaOrders.send, { orderId });
     return { orderId, number, token, total: t.total };
   },
 });
