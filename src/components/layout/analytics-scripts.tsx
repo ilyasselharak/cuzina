@@ -21,8 +21,16 @@ function readConsent(): "granted" | "denied" | null {
   }
 }
 
+/** Consent Mode update. Google only reads it as an `arguments` object, not as an array. */
+function googleCommand(..._command: unknown[]) {
+  window.dataLayer = window.dataLayer || [];
+  // eslint-disable-next-line prefer-rest-params
+  window.dataLayer.push(arguments);
+}
+
 /**
- * Loads GTM / GA4 / Meta Pixel only when configured AND after the visitor consents.
+ * Cookie message, and GA4 / Meta Pixel loaded only when configured AND after the visitor consents.
+ * GTM is already in the page (gtm-head.tsx) without the right to store anything: accepting grants it.
  * Scripts load lazily so they never compete with the LCP.
  */
 export function AnalyticsScripts({ ga4, gtm, metaPixel }: { ga4?: string; gtm?: string; metaPixel?: string }) {
@@ -34,6 +42,7 @@ export function AnalyticsScripts({ ga4, gtm, metaPixel }: { ga4?: string; gtm?: 
       localStorage.setItem("cz-consent", v);
     } catch {}
     window.dispatchEvent(new Event("cz-consent"));
+    if (gtm && v === "granted") googleCommand("consent", "update", { analytics_storage: "granted" });
   };
   if (!configured) return null;
   return (
@@ -57,11 +66,6 @@ export function AnalyticsScripts({ ga4, gtm, metaPixel }: { ga4?: string; gtm?: 
       )}
       {consent === "granted" && (
         <>
-          {gtm && (
-            <Script id="gtm" strategy="lazyOnload">
-              {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');`}
-            </Script>
-          )}
           {ga4 && !gtm && (
             <>
               <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`} strategy="lazyOnload" />

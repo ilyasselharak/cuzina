@@ -6,6 +6,7 @@ import { AnalyticsScripts } from "@/components/layout/analytics-scripts";
 import { CartDrawer } from "@/components/layout/cart-drawer";
 import { CompareBar } from "@/components/layout/compare-bar";
 import { Footer } from "@/components/layout/footer";
+import { GtmHead } from "@/components/layout/gtm-head";
 import { Header } from "@/components/layout/header";
 import { ConvexProvider } from "@/components/providers/convex";
 import { I18nProvider } from "@/components/providers/i18n";
@@ -60,9 +61,13 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[lang]">)
   const hasDemo = products.some(isDemo);
   const hasOffers = products.some((p) => genuineDiscount(p.price, p.compareAtPrice));
   const a = boot.settings.analytics;
+  const gtm = a.gtm || process.env.NEXT_PUBLIC_GTM_ID || DEFAULT_GTM_ID;
   const navCategories = boot.categories.map(({ slug, name, tagline, image, synonyms }) => ({ slug, name, tagline, image, synonyms }));
   return (
     <html lang={lang} dir={dir(lang)} className={`${manrope.variable} ${cairo.variable}`}>
+      <head>
+        <GtmHead id={gtm} />
+      </head>
       <body className="min-h-dvh antialiased">
         <a href="#main" className="sr-only z-[100] bg-forest px-4 py-3 text-ivory focus:not-sr-only focus:fixed focus:start-4 focus:top-4">
           {dict.nav.skip}
@@ -78,7 +83,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[lang]">)
             <Suspense>
               <CompareBar />
             </Suspense>
-            <AnalyticsScripts ga4={a.ga4 || process.env.NEXT_PUBLIC_GA4_ID} gtm={a.gtm || process.env.NEXT_PUBLIC_GTM_ID || DEFAULT_GTM_ID} metaPixel={a.metaPixel || process.env.NEXT_PUBLIC_META_PIXEL_ID} />
+            <AnalyticsScripts ga4={a.ga4 || process.env.NEXT_PUBLIC_GA4_ID} gtm={gtm} metaPixel={a.metaPixel || process.env.NEXT_PUBLIC_META_PIXEL_ID} />
           </ConvexProvider>
         </I18nProvider>
       </body>
